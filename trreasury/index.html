@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Equilibrr</title>
+    <title>Equilibrr Trreasury</title>
     
     <!-- PWA & STANDALONE APP -->
     <link rel="manifest" href="/trreasury/manifest.json">
@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Equilibrr">
+    <meta name="apple-mobile-web-app-title" content="Equilibrr Trreasury">
 
     <!-- FAVICON -->
     <link rel="icon" href="/logo.png" type="image/png">
@@ -207,20 +207,34 @@
             </nav>
 
             <!-- Bottom Sidebar -->
-            <div class="p-4 border-t border-run-purple/10 dark:border-white/5 space-y-2">
-                <div class="flex items-center gap-2">
-                    <button id="btn-toggle-dark" class="flex-1 flex items-center justify-center gap-1.5 text-xs bg-run-purple/5 dark:bg-white/10 hover:bg-run-purple/10 dark:hover:bg-white/20 text-run-purple dark:text-gray-200 font-bold py-3 px-2.5 rounded-xl transition duration-300 whitespace-nowrap">
-                        <svg class="w-4 h-4 shrink-0 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                        <svg class="w-4 h-4 shrink-0 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                        <span class="dark:hidden">Mode Gelap</span>
-                        <span class="hidden dark:block">Mode Terang</span>
-                    </button>
-                    <a href="/trrack" id="btn-to-trrack" title="Buka Equilibrr Trrack (Equilibrr.web.app/trrack)" class="flex items-center justify-center gap-1.5 text-xs bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple hover:text-run-white dark:hover:bg-run-red dark:hover:text-white text-run-purple dark:text-gray-200 font-bold py-3 px-3 rounded-xl transition duration-300 shrink-0 whitespace-nowrap">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        <span>Trrack</span>
-                    </a>
+            <div class="p-3.5 border-t border-run-purple/10 dark:border-white/5 space-y-2">
+                <!-- Pintasan Ekosistem Equilibrr: Landing Page, Trrack, & Planrr -->
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-run-purple/40 dark:text-gray-500 px-1 mb-1.5">Portal &amp; Aplikasi</p>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <a href="/" id="btn-to-home" title="Kembali ke Beranda / Landing Page Equilibrr (equilibrr.web.app)" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-[10px] font-bold bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple hover:text-run-white dark:hover:bg-run-red dark:hover:text-white text-run-purple dark:text-gray-200 rounded-xl transition duration-300 whitespace-nowrap">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            <span>Beranda</span>
+                        </a>
+                        <a href="/trrack" id="btn-to-trrack" title="Buka Equilibrr Trrack (equilibrr.web.app/trrack)" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-[10px] font-bold bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple hover:text-run-white dark:hover:bg-run-red dark:hover:text-white text-run-purple dark:text-gray-200 rounded-xl transition duration-300 whitespace-nowrap">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            <span>Trrack</span>
+                        </a>
+                        <a href="/planrr" id="btn-to-planrr" title="Buka Equilibrr Planrr — Segera Hadir (equilibrr.web.app/planrr)" class="relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 text-[10px] font-bold bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple hover:text-run-white dark:hover:bg-run-red dark:hover:text-white text-run-purple dark:text-gray-200 rounded-xl transition duration-300 whitespace-nowrap">
+                            <!-- Indikator titik kuning: bisa dihapus saat /planrr sudah siap -->
+                            <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400" title="Segera Hadir"></span>
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                            <span>Planrr</span>
+                        </a>
+                    </div>
                 </div>
-                <button id="btn-logout" class="w-full flex items-center justify-center gap-2 text-sm bg-run-red/10 dark:bg-run-red/20 hover:bg-run-red hover:text-run-white text-run-red dark:text-[#ff6b84] dark:hover:text-white font-bold py-3 px-4 rounded-xl transition duration-300">
+                <button id="btn-toggle-dark" class="w-full flex items-center justify-center gap-2 text-xs bg-run-purple/5 dark:bg-white/10 hover:bg-run-purple/10 dark:hover:bg-white/20 text-run-purple dark:text-gray-200 font-bold py-2.5 px-3 rounded-xl transition duration-300 whitespace-nowrap">
+                    <svg class="w-4 h-4 shrink-0 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg class="w-4 h-4 shrink-0 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span class="dark:hidden">Mode Gelap</span>
+                    <span class="hidden dark:block">Mode Terang</span>
+                </button>
+                <button id="btn-logout" class="w-full flex items-center justify-center gap-2 text-sm bg-run-red/10 dark:bg-run-red/20 hover:bg-run-red hover:text-run-white text-run-red dark:text-[#ff6b84] dark:hover:text-white font-bold py-2.5 px-4 rounded-xl transition duration-300">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                     Keluar
                 </button>
