@@ -1,22 +1,23 @@
 {
-     "hosting": {
-       "site": "equilibrr",
-       "public": ".",
-       "cleanUrls": true,
-       "ignore": [
-         "firebase.json",
-         "**/.*",
-         "**/node_modules/**"
-       ],
-       "rewrites": [
-         {
-           "source": "/trrack{,/**}",
-           "destination": "/trrack/index.html"
-         },
-         {
-           "source": "**",
-           "destination": "/index.html"
-         }
-       ]
-     }
-   }
+  "hosting": {
+    "site": "equilibrr",
+    "public": ".",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/trreasury{,/**}",
+        "destination": "/trreasury/index.html"
+      },
+      {
+        "source": "/trrack{,/**}",
+        "destination": "/trrack/index.html"
+      }
+    ]
+  }
+}
