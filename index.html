@@ -1,14 +1,1853 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Equilibrr</title>
-  <link rel="icon" href="/logo.png" type="image/png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equilibrr — Ekosistem Keseimbangan Finansial, Fisik & Rencana</title>
+
+  <!-- Meta SEO & Social Preview -->
+  <meta name="description" content="Equilibrr adalah ekosistem web app terpadu untuk menjaga keseimbangan hidup melalui tiga pilar utama: Trreasury (Keuangan), Trrack (Kebugaran & Nutrisi), dan Planrr (Perencanaan — Segera Hadir)." />
+  <meta name="theme-color" content="#512D6D" />
+  <meta property="og:title" content="Equilibrr — Satu Ruang untuk Keseimbangan Hidup" />
+  <meta property="og:description" content="Akses cepat ke Trreasury, Trrack, dan pantau hadirnya Planrr dalam satu ekosistem web app terpadu." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon & Web App Manifest dari root repository -->
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Google Fonts: Montserrat Alternates (Decorative) & Montserrat (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Konfigurasi Tema Brand Equilibrr -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#E4002B',
+              redDark: '#B80022',
+              purple: '#512D6D',
+              purpleDeep: '#351A4B',
+              purpleSoft: '#734597',
+              live: '#74de69',
+            },
+            surface: {
+              light: '#FAF8FC',
+              dark: '#0F0916',
+              darkCard: '#181022',
+              darkElevated: '#211630',
+            }
+          },
+          fontFamily: {
+            display: ['"Montserrat Alternates"', '"Montserrat"', 'sans-serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          boxShadow: {
+            'brand-lg': '0 22px 50px -18px rgba(81, 45, 109, 0.35), 0 10px 25px -15px rgba(228, 0, 43, 0.25)',
+            'brand-glow': '0 0 0 1px rgba(228, 0, 43, 0.22), 0 20px 45px -20px rgba(228, 0, 43, 0.4)',
+            'card-light': '0 12px 38px -18px rgba(45, 22, 66, 0.16)',
+            'card-dark': '0 18px 46px -22px rgba(0, 0, 0, 0.65)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Inisialisasi Tema Awal Sebelum Render (Menghindari Kedip Putih/Gelap) -->
+  <script>
+    (function initThemeEarly() {
+      try {
+        const saved = localStorage.getItem('equilibrr_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (err) {
+        // Jika localStorage diblokir browser, biarkan default mode terang
+      }
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       Variabel & Token Desain Inti Equilibrr
+       ===================================================================== */
+    :root {
+      --eq-red: #E4002B;
+      --eq-purple: #512D6D;
+      --eq-grad: linear-gradient(135deg, #512D6D 0%, #9E1448 52%, #E4002B 100%);
+      --eq-grad-hover: linear-gradient(135deg, #3F2157 0%, #B30E3C 52%, #FF1744 100%);
+    }
+
+    html {
+      font-family: 'Montserrat', sans-serif;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Tekstur grid latar halus yang menyatu dengan identitas geometris */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(81, 45, 109, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(81, 45, 109, 0.055) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+    .dark .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    /* Teks Gradasi Brand */
+    .text-gradient-brand {
+      background: var(--eq-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Tombol Gradasi Brand */
+    .btn-gradient-brand {
+      background: var(--eq-grad);
+      background-size: 160% 160%;
+      background-position: 0% 50%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.45s ease;
+    }
+    .btn-gradient-brand:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -12px rgba(228, 0, 43, 0.45), 0 8px 20px -10px rgba(81, 45, 109, 0.45);
+    }
+    .btn-gradient-brand:active {
+      transform: translateY(0);
+    }
+
+    /* Efek Glassmorphism Halus */
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Border atas gradasi dekoratif pada kartu utama */
+    .card-accent-top {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-accent-top::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--eq-grad);
+      opacity: 0.9;
+      transition: height 0.25s ease;
+    }
+    .card-accent-top:hover::before {
+      height: 6px;
+    }
+
+    /* Variasi aksen garis atas per aplikasi */
+    .card-accent-purple::before {
+      background: linear-gradient(90deg, #512D6D 0%, #8645B5 55%, #E4002B 100%);
+    }
+    .card-accent-red::before {
+      background: linear-gradient(90deg, #E4002B 0%, #9E1448 55%, #512D6D 100%);
+    }
+    .card-accent-dashed::before {
+      background: repeating-linear-gradient(
+        90deg,
+        #512D6D 0 12px,
+        #E4002B 12px 24px,
+        transparent 24px 30px
+      );
+      opacity: 0.75;
+    }
+
+    /* Animasi mengambang & orbit keseimbangan di Hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinOrbitReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes shimmerBadge {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .animate-float-slow { animation: floatSlow 5.8s ease-in-out infinite; }
+    .animate-float-delayed { animation: floatDelayed 6.4s ease-in-out infinite; }
+    .animate-orbit { animation: spinOrbit 44s linear infinite; }
+    .animate-orbit-reverse { animation: spinOrbitReverse 36s linear infinite; }
+    .animate-pulse-ring { animation: pulseRing 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+    .badge-shimmer {
+      background: linear-gradient(110deg, #512D6D 15%, #9B285A 45%, #E4002B 55%, #512D6D 85%);
+      background-size: 200% auto;
+      animation: shimmerBadge 4.2s linear infinite;
+    }
+
+    /* Transisi muncul saat scroll (fallback aman tetap terlihat jika JS nonaktif) */
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-ready.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar rapi selaras dengan warna brand */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(81, 45, 109, 0.38);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(228, 0, 43, 0.65);
+      background-clip: content-box;
+    }
+  </style>
 </head>
-<body>
-  <!-- Halaman Landing Page & Portofolio akan dibuat di sini -->
-  <a href="/trreasury">Trreasury</a>
-  <a href="/trrack">Trrack</a>
+<body class="bg-surface-light text-[#1A1025] dark:bg-surface-dark dark:text-[#F6F1FA] transition-colors duration-300 selection:bg-brand-red selection:text-white">
+
+  <!-- Garis Indikator Progres Scroll di Bagian Paling Atas -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] w-0 z-[60] pointer-events-none" style="background: linear-gradient(90deg, #512D6D, #E4002B);"></div>
+
+  <!-- Latar Dekoratif Ambient (Grid + Cahaya Radial Merah/Ungu) -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_78%)]"></div>
+    <div class="absolute -top-40 -left-36 w-[540px] h-[540px] rounded-full bg-brand-purple/20 dark:bg-brand-purple/30 blur-[110px]"></div>
+    <div class="absolute top-28 -right-40 w-[480px] h-[480px] rounded-full bg-brand-red/15 dark:bg-brand-red/20 blur-[120px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-[520px] h-[360px] rounded-full bg-brand-purple/10 dark:bg-brand-purple/20 blur-[120px]"></div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER / NAVBAR UTAMA
+       ===================================================================== -->
+  <header id="siteHeader" class="sticky top-0 z-50 border-b border-brand-purple/10 dark:border-white/10 bg-white/80 dark:bg-[#0F0916]/80 glass-nav transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <!-- Identitas Logo Utama (Mode Terang: logo.png | Mode Gelap: logo_putih.png) -->
+      <a href="#beranda" class="flex items-center gap-3 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red rounded-xl py-1 pr-2">
+        <div class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-white/80 dark:bg-white/5 ring-1 ring-brand-purple/15 dark:ring-white/15 shadow-sm overflow-hidden transition-transform duration-300 group-hover:scale-105">
+          <!-- Logo Mode Terang -->
+          <img
+            src="./logo.png"
+            alt="Logo Equilibrr"
+            data-logo-group="brand"
+            data-logo-mode="light"
+            onerror="handleLogoError(this)"
+            class="w-8 h-8 sm:w-9 sm:h-9 object-contain block dark:hidden"
+          />
+          <!-- Logo Mode Gelap -->
+          <img
+            src="./logo_putih.png"
+            alt="Logo Equilibrr Putih"
+            data-logo-group="brand"
+            data-logo-mode="dark"
+            onerror="handleLogoError(this)"
+            class="w-8 h-8 sm:w-9 sm:h-9 object-contain hidden dark:block"
+          />
+          <!-- Fallback SVG jika file gambar belum berada di direktori pratinjau -->
+          <div data-logo-fallback="brand" class="hidden w-full h-full items-center justify-center">
+            <svg viewBox="0 0 40 40" class="w-8 h-8" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="eqBrandIconGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#512D6D" />
+                  <stop offset="100%" stop-color="#E4002B" />
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="34" height="34" rx="10" fill="url(#eqBrandIconGrad)" />
+              <path d="M11 20H29" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="15" cy="14" r="3.2" fill="#FFFFFF" />
+              <circle cx="25" cy="26" r="3.2" fill="#FFFFFF" />
+              <path d="M18.5 14H27M13 26H21.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+            </svg>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-brand-purple dark:text-white">
+            Equilib<span class="text-brand-red">rr</span>
+          </span>
+          <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-purple/65 dark:text-white/55">
+            Life Ecosystem
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigasi Tengah (Desktop) -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 lg:gap-2 bg-brand-purple/[0.04] dark:bg-white/[0.04] p-1.5 rounded-full border border-brand-purple/10 dark:border-white/10">
+        <a href="#aplikasi" class="px-4 py-2 rounded-full text-sm font-semibold text-[#311A44] dark:text-white/85 hover:text-brand-red dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">
+          Aplikasi
+        </a>
+        <a href="#filosofi" class="px-4 py-2 rounded-full text-sm font-semibold text-[#311A44] dark:text-white/85 hover:text-brand-red dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">
+          Filosofi
+        </a>
+        <a href="#identitas" class="px-4 py-2 rounded-full text-sm font-semibold text-[#311A44] dark:text-white/85 hover:text-brand-red dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">
+          Identitas
+        </a>
+        <a href="#roadmap" class="px-4 py-2 rounded-full text-sm font-semibold text-[#311A44] dark:text-white/85 hover:text-brand-red dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">
+          Roadmap
+        </a>
+      </nav>
+
+      <!-- Aksi Kanan: Toggle Tema + Pintasan App Launcher + Menu Mobile -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Tombol Toggle Light / Dark Mode -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Ganti tema terang atau gelap"
+          title="Ganti tema terang / gelap"
+          class="w-10 h-10 rounded-full flex items-center justify-center border border-brand-purple/15 dark:border-white/15 bg-white dark:bg-surface-darkCard text-brand-purple dark:text-amber-300 hover:border-brand-red/50 dark:hover:border-brand-red/60 hover:scale-105 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+        >
+          <!-- Ikon Bulan (tampil di mode terang) -->
+          <svg class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Ikon Matahari (tampil di mode gelap) -->
+          <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <!-- Dropdown Pintasan Cepat Buka Web App (Desktop) -->
+        <div class="relative hidden sm:block">
+          <button
+            id="launcherBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="launcherMenu"
+            class="btn-gradient-brand inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-display font-bold shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-red"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Buka App</span>
+            <svg id="launcherChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <!-- Panel Menu Launcher -->
+          <div
+            id="launcherMenu"
+            class="hidden absolute right-0 mt-3 w-72 rounded-2xl bg-white dark:bg-surface-darkElevated border border-brand-purple/15 dark:border-white/15 shadow-brand-lg p-2 z-50 origin-top-right"
+          >
+            <p class="px-3 pt-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-purple/60 dark:text-white/50">
+              Pintasan Ekosistem
+            </p>
+            <a href="/trreasury" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brand-purple/[0.06] dark:hover:bg-white/[0.08] transition-colors group">
+              <span class="w-9 h-9 rounded-lg bg-brand-purple/10 dark:bg-brand-purple/30 text-brand-purple dark:text-purple-200 flex items-center justify-center shrink-0">
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display font-bold text-sm text-[#1A1025] dark:text-white">T<span class="text-brand-red">rr</span>easury</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-live"></span>
+                </div>
+                <p class="text-xs text-[#5A486B] dark:text-white/60 truncate">/trreasury • Keuangan</p>
+              </div>
+              <svg class="w-4 h-4 text-brand-purple/40 group-hover:text-brand-red group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a href="/trrack" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brand-red/[0.06] dark:hover:bg-white/[0.08] transition-colors group">
+              <span class="w-9 h-9 rounded-lg bg-brand-red/10 dark:bg-brand-red/25 text-brand-red dark:text-red-300 flex items-center justify-center shrink-0">
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display font-bold text-sm text-[#1A1025] dark:text-white">T<span class="text-brand-red">rr</span>ack</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-live"></span>
+                </div>
+                <p class="text-xs text-[#5A486B] dark:text-white/60 truncate">/trrack • Kebugaran</p>
+              </div>
+              <svg class="w-4 h-4 text-brand-purple/40 group-hover:text-brand-red group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <button type="button" onclick="openAppModal('planrr'); closeLauncherMenu();" class="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brand-purple/[0.06] dark:hover:bg-white/[0.08] transition-colors group">
+              <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-purple/15 to-brand-red/15 text-brand-purple dark:text-purple-200 flex items-center justify-center shrink-0">
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-bold text-sm text-[#1A1025] dark:text-white">Plan<span class="text-brand-red">rr</span></span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-brand-purple/10 dark:bg-white/10 text-brand-purple dark:text-purple-200">Segera</span>
+                </div>
+                <p class="text-xs text-[#5A486B] dark:text-white/60 truncate">Perencanaan & Target</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          class="md:hidden w-10 h-10 rounded-full flex items-center justify-center border border-brand-purple/15 dark:border-white/15 bg-white dark:bg-surface-darkCard text-brand-purple dark:text-white"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Navigasi Mobile -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-brand-purple/10 dark:border-white/10 bg-white/95 dark:bg-surface-darkCard/95 px-4 pt-3 pb-5 space-y-2">
+      <div class="grid grid-cols-2 gap-2 pb-2 border-b border-brand-purple/10 dark:border-white/10">
+        <a href="#aplikasi" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-brand-purple/[0.04] dark:bg-white/[0.05] text-[#2A153B] dark:text-white">Aplikasi</a>
+        <a href="#filosofi" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-brand-purple/[0.04] dark:bg-white/[0.05] text-[#2A153B] dark:text-white">Filosofi</a>
+        <a href="#identitas" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-brand-purple/[0.04] dark:bg-white/[0.05] text-[#2A153B] dark:text-white">Identitas</a>
+        <a href="#roadmap" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-semibold bg-brand-purple/[0.04] dark:bg-white/[0.05] text-[#2A153B] dark:text-white">Roadmap</a>
+      </div>
+      <div class="flex flex-col gap-2 pt-1">
+        <a href="/trreasury" class="btn-gradient-brand flex items-center justify-between px-4 py-3 rounded-xl text-white font-display font-bold text-sm">
+          <span>Buka Trreasury</span>
+          <span>/trreasury →</span>
+        </a>
+        <a href="/trrack" class="flex items-center justify-between px-4 py-3 rounded-xl border border-brand-purple/20 dark:border-white/15 bg-brand-purple/[0.04] dark:bg-white/[0.05] text-brand-purple dark:text-white font-display font-bold text-sm">
+          <span>Buka Trrack</span>
+          <span>/trrack →</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION: PERKENALAN EQUILIBRR & ORBIT EKOSISTEM
+         ===================================================================== -->
+    <section id="beranda" class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Kolom Kiri: Narasi & Pintasan Cepat -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <!-- Eyebrow Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-surface-darkCard border border-brand-purple/15 dark:border-white/15 shadow-sm mb-6">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-red"></span>
+              </span>
+              <span class="text-xs font-bold uppercase tracking-[0.16em] text-brand-purple dark:text-purple-200">
+                Ekosistem Web App Terpadu
+              </span>
+            </div>
+
+            <!-- Judul Utama Montserrat Alternates -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.75rem] leading-[1.08] tracking-tight text-[#1E0F2C] dark:text-white">
+              Menjaga <span class="text-gradient-brand">Keseimbangan</span> Finansial, Fisik &amp; Rencana dalam Satu Ruang.
+            </h1>
+
+            <!-- Deskripsi Perkenalan -->
+            <p class="mt-6 text-base sm:text-lg leading-relaxed text-[#4F3E5E] dark:text-white/75 max-w-2xl mx-auto lg:mx-0">
+              Selamat datang di <strong class="font-display font-bold text-brand-purple dark:text-white">Equilib<span class="text-brand-red">rr</span></strong> — pusat kendali digital yang menyatukan tiga kebutuhan utama harian Anda: mengelola keuangan lewat <strong>Trreasury</strong>, memantau kebugaran &amp; nutrisi lewat <strong>Trrack</strong>, serta merancang masa depan lewat <strong>Planrr</strong>.
+            </p>
+
+            <!-- Baris Tombol Pintasan Utama (Above the Fold) -->
+            <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5">
+              <a
+                href="/trreasury"
+                class="btn-gradient-brand w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-white font-display font-bold text-sm sm:text-base shadow-brand-lg"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                </svg>
+                <span>Buka Trreasury</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+
+              <a
+                href="/trrack"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-white dark:bg-surface-darkCard border-2 border-brand-purple/25 dark:border-white/20 text-brand-purple dark:text-white font-display font-bold text-sm sm:text-base hover:border-brand-red hover:text-brand-red dark:hover:border-brand-red dark:hover:text-white hover:-translate-y-0.5 shadow-sm transition-all"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <span>Buka Trrack</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+
+              <button
+                type="button"
+                onclick="openAppModal('planrr')"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-display font-bold text-brand-purple/80 dark:text-white/75 hover:text-brand-red dark:hover:text-white hover:bg-brand-purple/[0.06] dark:hover:bg-white/[0.06] transition-colors"
+              >
+                <span>Planrr</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider badge-shimmer text-white">Soon</span>
+              </button>
+            </div>
+
+            <!-- Statistik / Ringkasan Cepat Ekosistem -->
+            <div class="mt-10 pt-8 border-t border-brand-purple/12 dark:border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purple dark:text-white">03</p>
+                <p class="text-[11px] sm:text-xs font-semibold text-[#5E4C6F] dark:text-white/60 mt-0.5">Pilar Terpadu</p>
+              </div>
+              <div class="border-x border-brand-purple/12 dark:border-white/10 px-2">
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-red">02</p>
+                <p class="text-[11px] sm:text-xs font-semibold text-[#5E4C6F] dark:text-white/60 mt-0.5">Aplikasi Aktif</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-gradient-brand">01</p>
+                <p class="text-[11px] sm:text-xs font-semibold text-[#5E4C6F] dark:text-white/60 mt-0.5">Identitas Brand</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Visual Interaktif Orbit Tiga Aplikasi -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] flex items-center justify-center select-none">
+              <!-- Cincin Orbit Luar -->
+              <div class="absolute inset-0 rounded-full border border-dashed border-brand-purple/25 dark:border-white/15 animate-orbit">
+                <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-brand-red shadow-[0_0_16px_rgba(228,0,43,0.75)]"></span>
+                <span class="absolute bottom-5 right-9 w-2.5 h-2.5 rounded-full bg-brand-purple shadow-[0_0_14px_rgba(81,45,109,0.75)]"></span>
+              </div>
+
+              <!-- Cincin Orbit Dalam -->
+              <div class="absolute inset-10 sm:inset-12 rounded-full border border-brand-red/20 dark:border-brand-red/25 animate-orbit-reverse">
+                <span class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 rounded-full bg-brand-purple dark:bg-purple-300"></span>
+              </div>
+
+              <!-- Glow Tengah -->
+              <div class="absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-gradient-to-tr from-brand-purple/25 via-transparent to-brand-red/25 blur-2xl"></div>
+
+              <!-- Inti Pusat: Emblem Equilibrr -->
+              <a
+                href="#aplikasi"
+                title="Jelajahi 3 Aplikasi Equilibrr"
+                class="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-[2rem] bg-white dark:bg-surface-darkCard border border-brand-purple/15 dark:border-white/15 shadow-brand-lg flex flex-col items-center justify-center p-4 hover:scale-105 transition-transform duration-300"
+              >
+                <img
+                  src="./logo.png"
+                  alt="Equilibrr Emblem"
+                  data-logo-group="hero"
+                  data-logo-mode="light"
+                  onerror="handleLogoError(this)"
+                  class="w-14 h-14 sm:w-16 sm:h-16 object-contain block dark:hidden"
+                />
+                <img
+                  src="./logo_putih.png"
+                  alt="Equilibrr Emblem Putih"
+                  data-logo-group="hero"
+                  data-logo-mode="dark"
+                  onerror="handleLogoError(this)"
+                  class="w-14 h-14 sm:w-16 sm:h-16 object-contain hidden dark:block"
+                />
+                <div data-logo-fallback="hero" class="hidden items-center justify-center">
+                  <svg viewBox="0 0 64 64" class="w-14 h-14 sm:w-16 sm:h-16" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="eqCenterGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#512D6D" />
+                        <stop offset="100%" stop-color="#E4002B" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="28" fill="url(#eqCenterGrad)" opacity="0.12" />
+                    <path d="M14 32H50" stroke="url(#eqCenterGrad)" stroke-width="4.5" stroke-linecap="round" />
+                    <circle cx="22" cy="21" r="6" fill="#512D6D" />
+                    <circle cx="42" cy="43" r="6" fill="#E4002B" />
+                    <path d="M30 21H46M18 43H34" stroke="url(#eqCenterGrad)" stroke-width="3.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <span class="mt-2 font-display font-extrabold text-[11px] sm:text-xs tracking-wide text-brand-purple dark:text-white">
+                  Equilib<span class="text-brand-red">rr</span>
+                </span>
+              </a>
+
+              <!-- Node Orbit 1: Trreasury (Atas Kiri) -->
+              <a
+                href="/trreasury"
+                class="animate-float-slow absolute -top-1 left-2 sm:top-2 sm:left-0 z-20 flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-white dark:bg-surface-darkCard border border-brand-purple/20 dark:border-white/15 shadow-card-light dark:shadow-card-dark hover:border-brand-purple hover:scale-105 transition-all"
+              >
+                <span class="w-9 h-9 rounded-xl bg-brand-purple text-white flex items-center justify-center shrink-0">
+                  <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                </span>
+                <div class="text-left leading-tight">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-display font-bold text-xs sm:text-sm text-[#1E0F2C] dark:text-white">T<span class="text-brand-red">rr</span>easury</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-live"></span>
+                  </div>
+                  <span class="text-[10px] font-semibold text-brand-purple/75 dark:text-purple-200/80">Keuangan</span>
+                </div>
+              </a>
+
+              <!-- Node Orbit 2: Trrack (Bawah Kanan) -->
+              <a
+                href="/trrack"
+                class="animate-float-delayed absolute bottom-2 right-0 sm:bottom-5 sm:-right-2 z-20 flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-white dark:bg-surface-darkCard border border-brand-red/20 dark:border-white/15 shadow-card-light dark:shadow-card-dark hover:border-brand-red hover:scale-105 transition-all"
+              >
+                <span class="w-9 h-9 rounded-xl bg-brand-red text-white flex items-center justify-center shrink-0">
+                  <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+                <div class="text-left leading-tight">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-display font-bold text-xs sm:text-sm text-[#1E0F2C] dark:text-white">T<span class="text-brand-red">rr</span>ack</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-live"></span>
+                  </div>
+                  <span class="text-[10px] font-semibold text-brand-red/85 dark:text-red-300">Kebugaran</span>
+                </div>
+              </a>
+
+              <!-- Node Orbit 3: Planrr (Atas Kanan / Bawah Kiri) -->
+              <button
+                type="button"
+                onclick="openAppModal('planrr')"
+                class="animate-float-slow absolute bottom-8 -left-2 sm:bottom-12 sm:-left-4 z-20 flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-white/95 dark:bg-surface-darkCard/95 border border-dashed border-brand-purple/40 dark:border-purple-300/35 shadow-card-light dark:shadow-card-dark hover:scale-105 transition-all"
+                style="animation-delay: 1.2s;"
+              >
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-purple to-brand-red text-white flex items-center justify-center shrink-0">
+                  <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+                </span>
+                <div class="text-left leading-tight">
+                  <span class="font-display font-bold text-xs sm:text-sm text-[#1E0F2C] dark:text-white block">Plan<span class="text-brand-red">rr</span></span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-brand-purple dark:text-purple-300">Coming Soon</span>
+                </div>
+              </button>
+
+              <!-- Pill Rute Mini di Atas Kanan -->
+              <div class="hidden sm:flex items-center gap-1.5 absolute top-14 right-0 px-3 py-1.5 rounded-full bg-white/85 dark:bg-surface-darkCard/90 border border-brand-purple/10 dark:border-white/10 shadow-sm text-[10px] font-bold text-brand-purple dark:text-white/80">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                <span>equilibrr.web.app</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION APLIKASI / PINTASAN MENUJU TRREASURY, TRRACK, & PLANRR
+         ===================================================================== -->
+    <section id="aplikasi" class="py-16 sm:py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header Section -->
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 reveal">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-purple/10 dark:bg-brand-purple/30 text-brand-purple dark:text-purple-200 text-xs font-bold uppercase tracking-[0.18em]">
+            3 Pilar Aplikasi
+          </span>
+          <h2 class="mt-4 font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] leading-tight text-[#1E0F2C] dark:text-white">
+            Pilih Ruang <span class="text-gradient-brand">Equilibrr</span> Anda
+          </h2>
+          <p class="mt-3.5 text-sm sm:text-base text-[#544365] dark:text-white/70">
+            Seluruh modul dibangun di bawah satu ekosistem dengan identitas visual dan kemudahan akses yang konsisten. Langsung masuk ke aplikasi yang sudah aktif atau intip persiapan modul berikutnya.
+          </p>
+        </div>
+
+        <!-- Grid 3 Kartu Aplikasi -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8 items-stretch">
+
+          <!-- ========== KARTU 1: TRREASURY (LIVE: /trreasury) ========== -->
+          <article class="reveal card-accent-top card-accent-purple flex flex-col rounded-3xl bg-white dark:bg-surface-darkCard border border-brand-purple/12 dark:border-white/10 shadow-card-light dark:shadow-card-dark hover:shadow-brand-lg hover:-translate-y-1.5 transition-all duration-300">
+            <div class="p-7 sm:p-8 flex flex-col h-full">
+              <!-- Baris Logo & Status Badge -->
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-brand-purple/[0.06] dark:bg-white/[0.06] border border-brand-purple/12 dark:border-white/10 flex items-center justify-center p-2.5 shrink-0">
+                  <!-- Perhatikan nama file persis di repo: C_Trreasury Logo.png & BW_Trreasury Logo.png -->
+                  <img
+                    src="./trreasury/C_Trreasury%20Logo.png"
+                    alt="Logo Trreasury"
+                    data-logo-group="trreasury"
+                    data-logo-mode="light"
+                    onerror="handleLogoError(this)"
+                    class="w-full h-full object-contain block dark:hidden"
+                  />
+                  <img
+                    src="./trreasury/BW_Trreasury%20Logo.png"
+                    alt="Logo Trreasury Putih"
+                    data-logo-group="trreasury"
+                    data-logo-mode="dark"
+                    onerror="handleLogoError(this)"
+                    class="w-full h-full object-contain hidden dark:block"
+                  />
+                  <!-- Fallback SVG bila aset belum ada di preview -->
+                  <div data-logo-fallback="trreasury" class="hidden w-full h-full items-center justify-center text-brand-purple dark:text-white">
+                    <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-purple/[0.08] dark:bg-brand-purple/30 text-brand-purple dark:text-purple-100 text-[11px] font-bold uppercase tracking-wider">
+                  <span class="w-2 h-2 rounded-full bg-brand-live shadow-[0_0_8px_rgba(116,222,105,0.85)]"></span>
+                  Aktif
+                </span>
+              </div>
+
+              <!-- Judul & Subtitle -->
+              <div class="mt-6">
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-purple/75 dark:text-purple-300">
+                  Pilar 01 • Keuangan
+                </p>
+                <h3 class="mt-1.5 font-display font-extrabold text-2xl sm:text-[1.7rem] text-[#1E0F2C] dark:text-white">
+                  T<span class="text-brand-red">rr</span>easury
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-[#544365] dark:text-white/70">
+                  Kendali penuh atas arus kas pribadi &amp; rumah tangga. Kelola anggaran fleksibel, pantau saldo multi-dompet, catat pengeluaran harian, hingga cetak laporan keuangan siap pakai.
+                </p>
+              </div>
+
+              <!-- Fitur Unggulan -->
+              <ul class="mt-6 space-y-2.5 text-sm text-[#38234A] dark:text-white/80">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-purple/10 dark:bg-brand-purple/35 text-brand-purple dark:text-purple-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span>Alokasi Anggaran &amp; Rencana Pengeluaran</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-purple/10 dark:bg-brand-purple/35 text-brand-purple dark:text-purple-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span>Rekam Harian &amp; Manajemen Multi-Dompet</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-purple/10 dark:bg-brand-purple/35 text-brand-purple dark:text-purple-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span>Laporan Laba Rugi &amp; Ekspor PDF Vektor</span>
+                </li>
+              </ul>
+
+              <!-- Footer Aksi Kartu -->
+              <div class="mt-auto pt-7">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-[#6E5B80] dark:text-white/50 mb-3 px-1">
+                  <span>Rute: <code class="font-mono font-bold text-brand-purple dark:text-purple-200">/trreasury</code></span>
+                  <button type="button" onclick="copyRoute('/trreasury')" class="hover:text-brand-red transition-colors underline underline-offset-2">
+                    Salin URL
+                  </button>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <a
+                    href="/trreasury"
+                    class="flex-1 btn-gradient-brand inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-white font-display font-bold text-sm"
+                  >
+                    <span>Masuk Trreasury</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
+                  <button
+                    type="button"
+                    onclick="openAppModal('trreasury')"
+                    title="Lihat ringkasan Trreasury"
+                    aria-label="Lihat ringkasan Trreasury"
+                    class="w-12 h-12 rounded-2xl border border-brand-purple/20 dark:border-white/15 bg-brand-purple/[0.04] dark:bg-white/[0.05] text-brand-purple dark:text-white flex items-center justify-center hover:border-brand-red hover:text-brand-red transition-colors shrink-0"
+                  >
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ========== KARTU 2: TRRACK (LIVE: /trrack) ========== -->
+          <article class="reveal card-accent-top card-accent-red flex flex-col rounded-3xl bg-white dark:bg-surface-darkCard border border-brand-red/15 dark:border-white/10 shadow-card-light dark:shadow-card-dark hover:shadow-brand-glow hover:-translate-y-1.5 transition-all duration-300">
+            <div class="p-7 sm:p-8 flex flex-col h-full">
+              <!-- Baris Logo & Status Badge -->
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-brand-red/[0.06] dark:bg-white/[0.06] border border-brand-red/15 dark:border-white/10 flex items-center justify-center p-2.5 shrink-0">
+                  <!-- Perhatikan huruf kecil 'c' sesuai isi repo: c_Trrack Logo.png & BW_Trrack Logo.png -->
+                  <img
+                    src="./trrack/c_Trrack%20Logo.png"
+                    alt="Logo Trrack"
+                    data-logo-group="trrack"
+                    data-logo-mode="light"
+                    onerror="handleLogoError(this)"
+                    class="w-full h-full object-contain block dark:hidden"
+                  />
+                  <img
+                    src="./trrack/BW_Trrack%20Logo.png"
+                    alt="Logo Trrack Putih"
+                    data-logo-group="trrack"
+                    data-logo-mode="dark"
+                    onerror="handleLogoError(this)"
+                    class="w-full h-full object-contain hidden dark:block"
+                  />
+                  <!-- Fallback SVG bila aset belum ada di preview -->
+                  <div data-logo-fallback="trrack" class="hidden w-full h-full items-center justify-center text-brand-red dark:text-white">
+                    <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-red/[0.08] dark:bg-brand-red/25 text-brand-red dark:text-red-200 text-[11px] font-bold uppercase tracking-wider">
+                  <span class="w-2 h-2 rounded-full bg-brand-live shadow-[0_0_8px_rgba(116,222,105,0.85)]"></span>
+                  Aktif
+                </span>
+              </div>
+
+              <!-- Judul & Subtitle -->
+              <div class="mt-6">
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-red/85 dark:text-red-300">
+                  Pilar 02 • Kebugaran &amp; Nutrisi
+                </p>
+                <h3 class="mt-1.5 font-display font-extrabold text-2xl sm:text-[1.7rem] text-[#1E0F2C] dark:text-white">
+                  T<span class="text-brand-red">rr</span>ack
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-[#544365] dark:text-white/70">
+                  Pantau progres kesehatan fisik secara konsisten. Catat repetisi dan beban latihan gym, eksplorasi panduan gerakan, serta hitung asupan kalori harian dari menu Indonesia &amp; fitness.
+                </p>
+              </div>
+
+              <!-- Fitur Unggulan -->
+              <ul class="mt-6 space-y-2.5 text-sm text-[#38234A] dark:text-white/80">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-red/10 dark:bg-brand-red/25 text-brand-red dark:text-red-300 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span>Workout Tracker (Beban kg &amp; Repetisi)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-red/10 dark:bg-brand-red/25 text-brand-red dark:text-red-300 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span>Database Nutrisi 65+ Menu Harian</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-red/10 dark:bg-brand-red/25 text-brand-red dark:text-red-300 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span>Library Gerakan &amp; Tambah Gerakan Custom</span>
+                </li>
+              </ul>
+
+              <!-- Footer Aksi Kartu -->
+              <div class="mt-auto pt-7">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-[#6E5B80] dark:text-white/50 mb-3 px-1">
+                  <span>Rute: <code class="font-mono font-bold text-brand-red dark:text-red-300">/trrack</code></span>
+                  <button type="button" onclick="copyRoute('/trrack')" class="hover:text-brand-red transition-colors underline underline-offset-2">
+                    Salin URL
+                  </button>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <a
+                    href="/trrack"
+                    class="flex-1 bg-brand-purple hover:bg-brand-red inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-white font-display font-bold text-sm transition-all hover:-translate-y-0.5 shadow-md"
+                  >
+                    <span>Masuk Trrack</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
+                  <button
+                    type="button"
+                    onclick="openAppModal('trrack')"
+                    title="Lihat ringkasan Trrack"
+                    aria-label="Lihat ringkasan Trrack"
+                    class="w-12 h-12 rounded-2xl border border-brand-red/20 dark:border-white/15 bg-brand-red/[0.04] dark:bg-white/[0.05] text-brand-red dark:text-white flex items-center justify-center hover:border-brand-purple hover:text-brand-purple dark:hover:text-purple-200 transition-colors shrink-0"
+                  >
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ========== KARTU 3: PLANRR (COMING SOON) ========== -->
+          <article class="reveal md:col-span-2 lg:col-span-1 card-accent-top card-accent-dashed flex flex-col rounded-3xl bg-white/85 dark:bg-surface-darkCard/85 border border-dashed border-brand-purple/35 dark:border-purple-300/30 shadow-card-light dark:shadow-card-dark hover:shadow-brand-lg hover:-translate-y-1.5 transition-all duration-300">
+            <div class="p-7 sm:p-8 flex flex-col h-full">
+              <!-- Baris Logo Konsep SVG Planrr & Status Badge -->
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-purple/12 via-brand-purple/5 to-brand-red/12 dark:from-brand-purple/30 dark:to-brand-red/25 border border-brand-purple/20 dark:border-white/15 flex items-center justify-center p-2.5 shrink-0">
+                  <!-- Emblem Vektor Khusus Planrr (Selaras dengan Trreasury & Trrack) -->
+                  <svg viewBox="0 0 48 48" class="w-11 h-11" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="planrrLogoGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#512D6D" />
+                        <stop offset="100%" stop-color="#E4002B" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="6" y="10" width="36" height="32" rx="9" stroke="url(#planrrLogoGrad)" stroke-width="3.2" />
+                    <path d="M16 6V14M32 6V14" stroke="#512D6D" class="dark:stroke-white" stroke-width="3.2" stroke-linecap="round" />
+                    <path d="M6 20H42" stroke="url(#planrrLogoGrad)" stroke-width="2.6" />
+                    <path d="M17 30.5L22 35.5L32 25.5" stroke="#E4002B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full badge-shimmer text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Coming Soon
+                </span>
+              </div>
+
+              <!-- Judul & Subtitle -->
+              <div class="mt-6">
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-purple/70 dark:text-purple-300/80">
+                  Pilar 03 • Perencanaan &amp; Waktu
+                </p>
+                <h3 class="mt-1.5 font-display font-extrabold text-2xl sm:text-[1.7rem] text-[#1E0F2C] dark:text-white">
+                  Plan<span class="text-brand-red">rr</span>
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-[#544365] dark:text-white/70">
+                  Segera hadir melengkapi ekosistem Equilibrr. Ruang fokus untuk merancang target hidup, jadwal mingguan, dan prioritas harian yang selaras dengan energi serta rencana finansial Anda.
+                </p>
+              </div>
+
+              <!-- Rencana Fitur -->
+              <ul class="mt-6 space-y-2.5 text-sm text-[#38234A]/85 dark:text-white/75">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-purple/10 dark:bg-white/10 text-brand-purple dark:text-purple-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg>
+                  </span>
+                  <span>Time Blocking &amp; Agenda Mingguan</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-purple/10 dark:bg-white/10 text-brand-purple dark:text-purple-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg>
+                  </span>
+                  <span>Target Jangka Panjang &amp; Milestone</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-brand-purple/10 dark:bg-white/10 text-brand-purple dark:text-purple-200 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg>
+                  </span>
+                  <span>Habit Tracker Terintegrasi Ekosistem</span>
+                </li>
+              </ul>
+
+              <!-- Footer Aksi Kartu -->
+              <div class="mt-auto pt-7">
+                <div class="mb-3 px-1">
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-[#6E5B80] dark:text-white/55 mb-1.5">
+                    <span>Progres Konsep &amp; Desain</span>
+                    <span class="font-bold text-brand-purple dark:text-purple-200">35%</span>
+                  </div>
+                  <div class="h-1.5 w-full rounded-full bg-brand-purple/10 dark:bg-white/10 overflow-hidden">
+                    <div class="h-full w-[35%] rounded-full" style="background: linear-gradient(90deg, #512D6D, #E4002B);"></div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="openAppModal('planrr')"
+                  class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border-2 border-brand-purple/30 dark:border-purple-300/35 bg-brand-purple/[0.05] dark:bg-white/[0.05] text-brand-purple dark:text-white font-display font-bold text-sm hover:border-brand-red hover:bg-brand-red hover:text-white transition-all"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span id="planrrCardBtnLabel">Beri Tahu Saat Rilis</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Bar Pintasan Cepat (Shortcut Dock) di Bawah Kartu -->
+        <div class="mt-10 reveal rounded-2xl bg-white/80 dark:bg-surface-darkCard/80 border border-brand-purple/12 dark:border-white/10 p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-center gap-3 text-center md:text-left">
+            <span class="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-brand-purple to-brand-red text-white items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-sm text-[#1E0F2C] dark:text-white">Akses Langsung lewat URL</h3>
+              <p class="text-xs text-[#5E4C6F] dark:text-white/60">Simpan alamat berikut di bookmark atau layar utama perangkat Anda.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <a href="/trreasury" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-purple/[0.08] dark:bg-brand-purple/30 text-brand-purple dark:text-purple-100 text-xs font-mono font-bold hover:bg-brand-purple hover:text-white transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-live"></span>
+              /trreasury
+            </a>
+            <a href="/trrack" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-red/[0.08] dark:bg-brand-red/25 text-brand-red dark:text-red-200 text-xs font-mono font-bold hover:bg-brand-red hover:text-white transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-live"></span>
+              /trrack
+            </a>
+            <button type="button" onclick="openAppModal('planrr')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-dashed border-brand-purple/35 dark:border-white/25 text-[#5E4C6F] dark:text-white/65 text-xs font-mono font-bold hover:border-brand-red hover:text-brand-red transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-purple dark:bg-purple-300"></span>
+              /planrr (soon)
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION FILOSOFI EQUILIBRR (INTERAKTIF TAB + GELOMBANG KESEIMBANGAN)
+         ===================================================================== -->
+    <section id="filosofi" class="py-16 sm:py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal rounded-[2rem] bg-white dark:bg-surface-darkCard border border-brand-purple/12 dark:border-white/10 shadow-card-light dark:shadow-card-dark p-6 sm:p-10 lg:p-12 overflow-hidden relative">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Kiri: Penjelasan & Switcher Interaktif -->
+            <div class="lg:col-span-6">
+              <span class="inline-block px-3 py-1 rounded-full bg-brand-red/10 dark:bg-brand-red/25 text-brand-red dark:text-red-200 text-xs font-bold uppercase tracking-[0.18em]">
+                Filosofi Keseimbangan
+              </span>
+              <h2 class="mt-4 font-display font-extrabold text-3xl sm:text-4xl leading-tight text-[#1E0F2C] dark:text-white">
+                Mengapa <span class="text-gradient-brand">Equilibrr</span>?
+              </h2>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#544365] dark:text-white/70">
+                Hidup yang stabil tidak cukup hanya dari satu sisi. Ketika kondisi finansial sehat, fisik bugar, dan jadwal tertata, setiap keputusan harian terasa jauh lebih ringan.
+              </p>
+
+              <!-- Tombol Tab Interaktif -->
+              <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Pilar Keseimbangan">
+                <button type="button" data-pillar="all" onclick="selectPillar('all')" class="pillar-tab px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition-all bg-brand-purple text-white shadow-sm">
+                  Harmoni Penuh
+                </button>
+                <button type="button" data-pillar="trreasury" onclick="selectPillar('trreasury')" class="pillar-tab px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition-all bg-brand-purple/[0.06] dark:bg-white/[0.06] text-[#351A4B] dark:text-white/80 hover:bg-brand-purple/15">
+                  Trreasury
+                </button>
+                <button type="button" data-pillar="trrack" onclick="selectPillar('trrack')" class="pillar-tab px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition-all bg-brand-purple/[0.06] dark:bg-white/[0.06] text-[#351A4B] dark:text-white/80 hover:bg-brand-red/15">
+                  Trrack
+                </button>
+                <button type="button" data-pillar="planrr" onclick="selectPillar('planrr')" class="pillar-tab px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition-all bg-brand-purple/[0.06] dark:bg-white/[0.06] text-[#351A4B] dark:text-white/80 hover:bg-brand-purple/15">
+                  Planrr
+                </button>
+              </div>
+
+              <!-- Panel Info Dinamis -->
+              <div id="pillarDetailBox" class="mt-6 p-5 rounded-2xl bg-brand-purple/[0.04] dark:bg-white/[0.04] border border-brand-purple/10 dark:border-white/10 transition-all">
+                <h3 id="pillarTitle" class="font-display font-bold text-lg text-brand-purple dark:text-white">
+                  Satu Ekosistem, Tiga Kekuatan
+                </h3>
+                <p id="pillarDesc" class="mt-2 text-sm leading-relaxed text-[#544365] dark:text-white/75">
+                  Trreasury menjaga arus kas tetap terkendali, Trrack memastikan stamina dan kesehatan tetap prima, sementara Planrr (segera hadir) akan menyusun arah serta prioritas waktu agar ketiganya berjalan beriringan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Kanan: Visual Grafik / Ilustrasi SVG Keseimbangan Interaktif -->
+            <div class="lg:col-span-6">
+              <div class="rounded-3xl bg-gradient-to-br from-[#FAF7FD] via-white to-[#FFF5F7] dark:from-[#1E122B] dark:via-[#170F22] dark:to-[#24101B] border border-brand-purple/12 dark:border-white/10 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-display font-bold text-xs uppercase tracking-[0.16em] text-brand-purple dark:text-purple-200">Indikator Harmoni</span>
+                  <span id="pillarBadgeText" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white dark:bg-white/10 text-brand-red shadow-sm">3 Pilar Terhubung</span>
+                </div>
+
+                <!-- 3 Bar Keseimbangan Dinamis -->
+                <div class="space-y-5">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                      <span class="text-[#2D173F] dark:text-white">Stabilitas Finansial (<span class="text-brand-purple dark:text-purple-300">Trreasury</span>)</span>
+                      <span id="valFin" class="text-brand-purple dark:text-purple-200">100%</span>
+                    </div>
+                    <div class="h-3 rounded-full bg-brand-purple/10 dark:bg-white/10 overflow-hidden">
+                      <div id="barFin" class="h-full rounded-full transition-all duration-500 ease-out" style="width: 100%; background: linear-gradient(90deg, #512D6D, #8441B3);"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                      <span class="text-[#2D173F] dark:text-white">Vitalitas &amp; Nutrisi (<span class="text-brand-red">Trrack</span>)</span>
+                      <span id="valFit" class="text-brand-red">100%</span>
+                    </div>
+                    <div class="h-3 rounded-full bg-brand-red/10 dark:bg-white/10 overflow-hidden">
+                      <div id="barFit" class="h-full rounded-full transition-all duration-500 ease-out" style="width: 100%; background: linear-gradient(90deg, #9E1448, #E4002B);"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                      <span class="text-[#2D173F] dark:text-white">Perencanaan &amp; Fokus (<span class="text-gradient-brand">Planrr</span>)</span>
+                      <span id="valPlan" class="text-brand-purple dark:text-purple-200">Segera</span>
+                    </div>
+                    <div class="h-3 rounded-full bg-brand-purple/10 dark:bg-white/10 overflow-hidden">
+                      <div id="barPlan" class="h-full rounded-full transition-all duration-500 ease-out" style="width: 35%; background: linear-gradient(90deg, #512D6D, #E4002B);"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Visual Gelombang Harmoni SVG -->
+                <div class="mt-7 pt-5 border-t border-brand-purple/10 dark:border-white/10">
+                  <svg viewBox="0 0 420 74" class="w-full h-16 overflow-visible" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="waveBrand" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#512D6D" />
+                        <stop offset="50%" stop-color="#9E1448" />
+                        <stop offset="100%" stop-color="#E4002B" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="37" x2="420" y2="37" stroke="currentColor" stroke-dasharray="4 6" class="text-brand-purple/20 dark:text-white/15" stroke-width="1.5" />
+                    <path id="harmonyWavePurple" d="M0 37 C55 8, 110 66, 165 37 C220 8, 275 66, 330 37 C368 18, 396 28, 420 37" stroke="#512D6D" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+                    <path id="harmonyWaveMain" d="M0 37 C60 60, 115 14, 175 37 C235 60, 290 14, 350 37 C382 48, 402 42, 420 37" stroke="url(#waveBrand)" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="175" cy="37" r="5" fill="#512D6D" />
+                    <circle cx="350" cy="37" r="5" fill="#E4002B" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION IDENTITAS VISUAL KONSISTEN (WARNA & FONT EQUILIBRR)
+         ===================================================================== -->
+    <section id="identitas" class="py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Kartu Warna Merah #E4002B -->
+          <button
+            type="button"
+            onclick="copyColor('#E4002B')"
+            class="group text-left rounded-2xl bg-white dark:bg-surface-darkCard border border-brand-purple/10 dark:border-white/10 p-5 flex items-center gap-4 hover:border-brand-red/50 hover:-translate-y-0.5 transition-all shadow-sm"
+          >
+            <div class="w-14 h-14 rounded-2xl bg-[#E4002B] shadow-md shrink-0 group-hover:scale-105 transition-transform"></div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-red">Warna Energi</p>
+              <p class="font-display font-extrabold text-lg text-[#1E0F2C] dark:text-white">#E4002B</p>
+              <p class="text-xs text-[#6E5B80] dark:text-white/55">Klik untuk salin kode warna</p>
+            </div>
+          </button>
+
+          <!-- Kartu Warna Ungu #512D6D -->
+          <button
+            type="button"
+            onclick="copyColor('#512D6D')"
+            class="group text-left rounded-2xl bg-white dark:bg-surface-darkCard border border-brand-purple/10 dark:border-white/10 p-5 flex items-center gap-4 hover:border-brand-purple/60 hover:-translate-y-0.5 transition-all shadow-sm"
+          >
+            <div class="w-14 h-14 rounded-2xl bg-[#512D6D] shadow-md shrink-0 group-hover:scale-105 transition-transform"></div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-purple dark:text-purple-300">Warna Fokus</p>
+              <p class="font-display font-extrabold text-lg text-[#1E0F2C] dark:text-white">#512D6D</p>
+              <p class="text-xs text-[#6E5B80] dark:text-white/55">Klik untuk salin kode warna</p>
+            </div>
+          </button>
+
+          <!-- Kartu Tipografi Montserrat Alternates -->
+          <div class="rounded-2xl bg-white dark:bg-surface-darkCard border border-brand-purple/10 dark:border-white/10 p-5 flex items-center gap-4 shadow-sm">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-red text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0">
+              Aa
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gradient-brand">Tipografi Brand</p>
+              <p class="font-display font-extrabold text-base sm:text-lg text-[#1E0F2C] dark:text-white truncate">Montserrat Alt.</p>
+              <p class="text-xs text-[#6E5B80] dark:text-white/55">Display dekoratif + body bersih</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION ROADMAP EKOSISTEM
+         ===================================================================== -->
+    <section id="roadmap" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-purple/10 dark:bg-brand-purple/30 text-brand-purple dark:text-purple-200 text-xs font-bold uppercase tracking-[0.18em]">
+            Arah Pengembangan
+          </span>
+          <h2 class="mt-4 font-display font-extrabold text-3xl sm:text-4xl text-[#1E0F2C] dark:text-white">
+            Peta Jalan <span class="text-gradient-brand">Equilibrr</span>
+          </h2>
+        </div>
+
+        <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Tahap 1 -->
+          <div class="rounded-2xl bg-white dark:bg-surface-darkCard border border-brand-purple/15 dark:border-white/10 p-6 shadow-sm">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-purple dark:text-purple-200">
+              <span class="w-2 h-2 rounded-full bg-brand-live"></span>
+              Selesai
+            </span>
+            <h3 class="mt-3 font-display font-bold text-lg text-[#1E0F2C] dark:text-white">Trreasury Live</h3>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#5E4C6F] dark:text-white/65">
+              Rilis penuh aplikasi keuangan, alokasi anggaran, dompet multi-akun, dan laporan PDF vektor di <strong>/trreasury</strong>.
+            </p>
+          </div>
+
+          <!-- Tahap 2 -->
+          <div class="rounded-2xl bg-white dark:bg-surface-darkCard border border-brand-red/15 dark:border-white/10 p-6 shadow-sm">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-red dark:text-red-300">
+              <span class="w-2 h-2 rounded-full bg-brand-live"></span>
+              Selesai
+            </span>
+            <h3 class="mt-3 font-display font-bold text-lg text-[#1E0F2C] dark:text-white">Trrack Live</h3>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#5E4C6F] dark:text-white/65">
+              Rilis pelacak workout beban &amp; repetisi, library gerakan custom, dan database 65+ nutrisi harian di <strong>/trrack</strong>.
+            </p>
+          </div>
+
+          <!-- Tahap 3 -->
+          <div class="rounded-2xl bg-white dark:bg-surface-darkCard border border-dashed border-brand-purple/40 dark:border-purple-300/35 p-6 shadow-sm">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-purple dark:text-purple-200">
+              <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+              Berjalan
+            </span>
+            <h3 class="mt-3 font-display font-bold text-lg text-[#1E0F2C] dark:text-white">Pengembangan Planrr</h3>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#5E4C6F] dark:text-white/65">
+              Penyusunan UI/UX, identitas logo resmi, serta arsitektur kalender, target, dan kebiasaan harian.
+            </p>
+          </div>
+
+          <!-- Tahap 4 -->
+          <div class="rounded-2xl bg-white/75 dark:bg-surface-darkCard/70 border border-brand-purple/10 dark:border-white/10 p-6 shadow-sm">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6E5B80] dark:text-white/50">
+              <span class="w-2 h-2 rounded-full bg-brand-purple/40 dark:bg-white/30"></span>
+              Berikutnya
+            </span>
+            <h3 class="mt-3 font-display font-bold text-lg text-[#1E0F2C] dark:text-white">Sinkronisasi Terpadu</h3>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#5E4C6F] dark:text-white/65">
+              Ringkasan lintas aplikasi dalam satu pandangan untuk memantau tren finansial, fisik, dan target secara bersamaan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BANNER CTA PENUTUP
+         ===================================================================== -->
+    <section class="pb-16 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-[2rem] p-8 sm:p-12 lg:p-14 text-center text-white shadow-brand-lg" style="background: linear-gradient(135deg, #351A4B 0%, #512D6D 38%, #A11044 74%, #E4002B 100%);">
+          <!-- Lingkaran Dekoratif -->
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full border border-white/15 pointer-events-none"></div>
+          <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-2xl mx-auto">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+              Siap Menata Keseimbangan Hari Ini?
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-white/85 leading-relaxed">
+              Mulai catat arus kas Anda di Trreasury atau lanjutkan progres latihan di Trrack sekarang juga.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <a href="/trreasury" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white text-brand-purple font-display font-extrabold text-sm hover:bg-[#FFF0F3] hover:text-brand-red hover:-translate-y-0.5 transition-all shadow-lg">
+                <span>Buka Trreasury</span>
+                <span>→</span>
+              </a>
+              <a href="/trrack" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white/15 border border-white/35 text-white font-display font-bold text-sm hover:bg-white/25 hover:-translate-y-0.5 transition-all backdrop-blur-sm">
+                <span>Buka Trrack</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER MINIMALIS & RAPI
+       ===================================================================== -->
+  <footer class="border-t border-brand-purple/12 dark:border-white/10 bg-white/70 dark:bg-[#0B0611]/80 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-brand-purple/[0.06] dark:bg-white/10 flex items-center justify-center p-1.5">
+          <img
+            src="./logo.png"
+            alt="Logo Equilibrr"
+            data-logo-group="footer"
+            data-logo-mode="light"
+            onerror="handleLogoError(this)"
+            class="w-full h-full object-contain block dark:hidden"
+          />
+          <img
+            src="./logo_putih.png"
+            alt="Logo Equilibrr Putih"
+            data-logo-group="footer"
+            data-logo-mode="dark"
+            onerror="handleLogoError(this)"
+            class="w-full h-full object-contain hidden dark:block"
+          />
+          <div data-logo-fallback="footer" class="hidden items-center justify-center w-full h-full">
+            <span class="font-display font-black text-sm text-brand-purple dark:text-white">E<span class="text-brand-red">r</span></span>
+          </div>
+        </div>
+        <div>
+          <p class="font-display font-extrabold text-base text-brand-purple dark:text-white">
+            Equilib<span class="text-brand-red">rr</span>
+          </p>
+          <p class="text-[11px] font-medium text-[#6E5B80] dark:text-white/55">
+            Keseimbangan dalam Setiap Langkah.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-semibold text-[#544365] dark:text-white/70">
+        <a href="/trreasury" class="hover:text-brand-red transition-colors">Trreasury</a>
+        <a href="/trrack" class="hover:text-brand-red transition-colors">Trrack</a>
+        <button type="button" onclick="openAppModal('planrr')" class="hover:text-brand-red transition-colors">Planrr (Segera)</button>
+        <a href="#beranda" class="hover:text-brand-purple dark:hover:text-white transition-colors">Ke Atas ↑</a>
+      </div>
+
+      <p class="text-xs text-[#6E5B80] dark:text-white/50 text-center md:text-right">
+        &copy; <span id="currentYear">2026</span> Equilibrr. Seluruh hak cipta dilindungi.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DETAIL APLIKASI & WAITLIST PLANRR (TANPA alert() / confirm())
+       ===================================================================== -->
+  <div
+    id="appModalBackdrop"
+    class="hidden fixed inset-0 z-[70] bg-[#140A1E]/65 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div id="appModalCard" class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-surface-darkElevated border border-brand-purple/20 dark:border-white/15 shadow-brand-lg p-6 sm:p-8 relative">
+      <!-- Tombol Tutup Modal -->
+      <button
+        type="button"
+        onclick="closeAppModal()"
+        aria-label="Tutup jendela detail"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-brand-purple/[0.06] dark:bg-white/10 text-brand-purple dark:text-white hover:bg-brand-red hover:text-white flex items-center justify-center transition-colors"
+      >
+        <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Konten Dinamis Modal -->
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast Melayang -->
+  <div
+    id="toastContainer"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] pointer-events-none flex flex-col items-center gap-2 w-[90%] max-w-sm"
+  ></div>
+
+  <!-- =====================================================================
+       LOGIKA INTERAKTIF JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    /**
+     * Penyimpanan status kegagalan gambar per grup logo agar fallback SVG
+     * tampil otomatis saat dibuka dari pratinjau tanpa folder aset PNG.
+     */
+    const failedLogos = new Set();
+
+    /**
+     * Menangani error pemuatan gambar logo (misalnya di sandbox preview).
+     * Saat file PNG asli tersedia di GitHub/Firebase Hosting, fungsi ini tidak terpanggil.
+     */
+    function handleLogoError(imgEl) {
+      try {
+        const group = imgEl.getAttribute('data-logo-group');
+        const mode = imgEl.getAttribute('data-logo-mode');
+        if (group && mode) {
+          failedLogos.add(`${group}:${mode}`);
+        }
+        imgEl.style.display = 'none';
+        syncLogoFallbacks();
+      } catch (err) {
+        console.warn('Fallback logo handler error:', err);
+      }
+    }
+
+    /**
+     * Menyesuaikan visibilitas cadangan SVG mengikuti tema aktif (terang/gelap).
+     */
+    function syncLogoFallbacks() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const activeMode = isDark ? 'dark' : 'light';
+
+      document.querySelectorAll('[data-logo-fallback]').forEach((fallbackEl) => {
+        const group = fallbackEl.getAttribute('data-logo-fallback');
+        const shouldShowFallback = failedLogos.has(`${group}:${activeMode}`);
+        if (shouldShowFallback) {
+          fallbackEl.classList.remove('hidden');
+          fallbackEl.classList.add('flex');
+        } else {
+          fallbackEl.classList.add('hidden');
+          fallbackEl.classList.remove('flex');
+        }
+      });
+
+      // Pulihkan gambar yang berhasil untuk mode aktif
+      document.querySelectorAll('img[data-logo-group]').forEach((imgEl) => {
+        const group = imgEl.getAttribute('data-logo-group');
+        const mode = imgEl.getAttribute('data-logo-mode');
+        if (failedLogos.has(`${group}:${mode}`)) {
+          imgEl.style.display = 'none';
+        } else {
+          imgEl.style.display = '';
+        }
+      });
+    }
+
+    /**
+     * Menampilkan toast notification halus (pengganti alert()).
+     */
+    function showToast(message, type = 'brand') {
+      try {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const bgClass =
+          type === 'success'
+            ? 'bg-[#1D1229] text-white border border-brand-live/50'
+            : 'bg-[#1D1229] text-white border border-brand-red/50';
+
+        toast.className = `${bgClass} pointer-events-auto px-4 py-3 rounded-2xl shadow-brand-lg text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 opacity-0 translate-y-3`;
+        const dotColor = type === 'success' ? 'bg-brand-live' : 'bg-brand-red';
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span><span></span>`;
+        toast.querySelector('span:last-child').textContent = message;
+
+        container.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('opacity-0', 'translate-y-3');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 320);
+        }, 2800);
+      } catch (err) {
+        console.warn('Toast error:', err);
+      }
+    }
+
+    /**
+     * Menyalin URL aplikasi atau kode warna hex ke clipboard dengan fallback aman.
+     */
+    async function copyTextSafe(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg, 'success');
+          return;
+        }
+      } catch (err) {
+        // Lanjut ke metode fallback textarea
+      }
+
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast(`Tidak dapat menyalin otomatis: ${text}`, 'brand');
+      }
+    }
+
+    function copyRoute(path) {
+      const origin = window.location.origin && window.location.origin.startsWith('http')
+        ? window.location.origin
+        : 'https://equilibrr.web.app';
+      copyTextSafe(`${origin}${path}`, `Tautan ${path} berhasil disalin!`);
+    }
+
+    function copyColor(hex) {
+      copyTextSafe(hex, `Kode warna ${hex} berhasil disalin!`);
+    }
+
+    /**
+     * Manajemen Toggle Mode Terang / Gelap + Persistensi localStorage.
+     */
+    const themeToggleBtn = document.getElementById('themeToggle');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const html = document.documentElement;
+        const willBeDark = !html.classList.contains('dark');
+        html.classList.toggle('dark', willBeDark);
+        try {
+          localStorage.setItem('equilibrr_theme', willBeDark ? 'dark' : 'light');
+        } catch (err) {
+          // Abaikan jika penyimpanan lokal tidak tersedia
+        }
+        syncLogoFallbacks();
+        showToast(willBeDark ? 'Mode Gelap aktif' : 'Mode Terang aktif', 'brand');
+      });
+    }
+
+    /**
+     * Dropdown Pintasan App Launcher di Header.
+     */
+    const launcherBtn = document.getElementById('launcherBtn');
+    const launcherMenu = document.getElementById('launcherMenu');
+    const launcherChevron = document.getElementById('launcherChevron');
+
+    function closeLauncherMenu() {
+      if (!launcherMenu || !launcherBtn) return;
+      launcherMenu.classList.add('hidden');
+      launcherBtn.setAttribute('aria-expanded', 'false');
+      if (launcherChevron) launcherChevron.classList.remove('rotate-180');
+    }
+
+    if (launcherBtn && launcherMenu) {
+      launcherBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !launcherMenu.classList.contains('hidden');
+        if (isOpen) {
+          closeLauncherMenu();
+        } else {
+          launcherMenu.classList.remove('hidden');
+          launcherBtn.setAttribute('aria-expanded', 'true');
+          if (launcherChevron) launcherChevron.classList.add('rotate-180');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!launcherMenu.contains(e.target) && !launcherBtn.contains(e.target)) {
+          closeLauncherMenu();
+        }
+      });
+    }
+
+    /**
+     * Drawer Menu Navigasi Mobile.
+     */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const willOpen = mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden', !willOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      mobileDrawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    /**
+     * Data & Interaksi Switcher Filosofi 3 Pilar Equilibrr.
+     */
+    const pillarData = {
+      all: {
+        title: 'Satu Ekosistem, Tiga Kekuatan',
+        desc: 'Trreasury menjaga arus kas tetap terkendali, Trrack memastikan stamina dan kesehatan tetap prima, sementara Planrr (segera hadir) akan menyusun arah serta prioritas waktu agar ketiganya berjalan beriringan.',
+        badge: '3 Pilar Terhubung',
+        fin: 100, finText: '100%',
+        fit: 100, fitText: '100%',
+        plan: 35, planText: 'Segera',
+        waveMain: 'M0 37 C60 60, 115 14, 175 37 C235 60, 290 14, 350 37 C382 48, 402 42, 420 37'
+      },
+      trreasury: {
+        title: 'Trreasury — Stabilitas Finansial',
+        desc: 'Dirancang untuk kejelasan angka tanpa ribet: alokasi anggaran fleksibel, pencatatan harian cepat, pengelolaan saldo per dompet, dan laporan Laba Rugi maupun Realisasi Anggaran yang siap diekspor ke PDF.',
+        badge: 'Tersedia di /trreasury',
+        fin: 100, finText: 'Fokus',
+        fit: 45, fitText: 'Pendukung',
+        plan: 35, planText: 'Segera',
+        waveMain: 'M0 44 C70 10, 140 58, 210 22 C280 54, 350 18, 420 34'
+      },
+      trrack: {
+        title: 'Trrack — Energi & Kebugaran Fisik',
+        desc: 'Mendampingi rutinitas olahraga dan nutrisi harian Anda: pantau repetisi serta beban latihan (kg), gunakan library gerakan beserta opsi gerakan custom, dan catat asupan dari 65+ menu makanan.',
+        badge: 'Tersedia di /trrack',
+        fin: 45, finText: 'Pendukung',
+        fit: 100, fitText: 'Fokus',
+        plan: 35, planText: 'Segera',
+        waveMain: 'M0 37 C35 6, 70 68, 105 37 C140 6, 175 68, 210 37 C245 6, 280 68, 315 37 C350 12, 385 56, 420 37'
+      },
+      planrr: {
+        title: 'Planrr — Arah, Jadwal & Produktivitas',
+        desc: 'Sedang dirancang untuk menjembatani rencana keuangan dan target kebugaran Anda ke dalam jadwal nyata setiap minggu—lengkap dengan pemetaan prioritas, milestone, dan pelacak kebiasaan.',
+        badge: 'Dalam Pengembangan',
+        fin: 60, finText: 'Terhubung',
+        fit: 60, fitText: 'Terhubung',
+        plan: 100, planText: 'Target Rilis',
+        waveMain: 'M0 50 C90 48, 160 28, 240 24 C320 20, 370 14, 420 12'
+      }
+    };
+
+    function selectPillar(key) {
+      const info = pillarData[key] || pillarData.all;
+
+      document.getElementById('pillarTitle').textContent = info.title;
+      document.getElementById('pillarDesc').textContent = info.desc;
+      document.getElementById('pillarBadgeText').textContent = info.badge;
+      document.getElementById('barFin').style.width = `${info.fin}%`;
+      document.getElementById('valFin').textContent = info.finText;
+      document.getElementById('barFit').style.width = `${info.fit}%`;
+      document.getElementById('valFit').textContent = info.fitText;
+      document.getElementById('barPlan').style.width = `${info.plan}%`;
+      document.getElementById('valPlan').textContent = info.planText;
+      document.getElementById('harmonyWaveMain').setAttribute('d', info.waveMain);
+
+      document.querySelectorAll('.pillar-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-pillar') === key;
+        if (isActive) {
+          btn.className = 'pillar-tab px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition-all bg-gradient-to-r from-brand-purple to-brand-red text-white shadow-sm';
+        } else {
+          btn.className = 'pillar-tab px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition-all bg-brand-purple/[0.06] dark:bg-white/[0.06] text-[#351A4B] dark:text-white/80 hover:bg-brand-purple/15';
+        }
+      });
+    }
+
+    /**
+     * Sistem Modal Ringkasan Aplikasi & Pendaftaran Minat Planrr (Simpan Lokal).
+     */
+    const modalBackdrop = document.getElementById('appModalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+
+    function getPlanrrSavedEmail() {
+      try {
+        return localStorage.getItem('equilibrr_planrr_interest') || '';
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function refreshPlanrrCardButton() {
+      const label = document.getElementById('planrrCardBtnLabel');
+      if (!label) return;
+      const saved = getPlanrrSavedEmail();
+      label.textContent = saved ? 'Pengingat Tersimpan' : 'Beri Tahu Saat Rilis';
+    }
+
+    function openAppModal(appKey) {
+      if (!modalBackdrop || !modalContent) return;
+
+      if (appKey === 'trreasury') {
+        modalContent.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-purple/10 dark:bg-brand-purple/30 text-brand-purple dark:text-purple-100 text-[11px] font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-brand-live"></span> Aplikasi Aktif
+          </span>
+          <h3 id="modalTitle" class="mt-4 font-display font-extrabold text-2xl sm:text-3xl text-[#1E0F2C] dark:text-white">
+            T<span class="text-brand-red">rr</span>easury
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#544365] dark:text-white/75">
+            Modul manajemen keuangan pribadi &amp; rumah tangga dalam ekosistem Equilibrr. Tersedia langsung pada rute <strong>/trreasury</strong>.
+          </p>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-semibold text-[#38234A] dark:text-white/85">
+            <div class="p-3.5 rounded-xl bg-brand-purple/[0.05] dark:bg-white/[0.05] border border-brand-purple/10 dark:border-white/10">Dashboard Grafik &amp; Progres Anggaran</div>
+            <div class="p-3.5 rounded-xl bg-brand-purple/[0.05] dark:bg-white/[0.05] border border-brand-purple/10 dark:border-white/10">Alokasi &amp; Rencana Pengeluaran</div>
+            <div class="p-3.5 rounded-xl bg-brand-purple/[0.05] dark:bg-white/[0.05] border border-brand-purple/10 dark:border-white/10">Rekam Transaksi &amp; Multi-Dompet</div>
+            <div class="p-3.5 rounded-xl bg-brand-purple/[0.05] dark:bg-white/[0.05] border border-brand-purple/10 dark:border-white/10">Laporan Laba Rugi &amp; PDF Vektor</div>
+          </div>
+          <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            <a href="/trreasury" class="flex-1 btn-gradient-brand inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-white font-display font-bold text-sm">
+              <span>Buka /trreasury Sekarang</span><span>→</span>
+            </a>
+            <button type="button" onclick="closeAppModal()" class="px-5 py-3.5 rounded-2xl border border-brand-purple/20 dark:border-white/15 font-display font-bold text-sm text-brand-purple dark:text-white hover:bg-brand-purple/5">
+              Tutup
+            </button>
+          </div>
+        `;
+      } else if (appKey === 'trrack') {
+        modalContent.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-red/10 dark:bg-brand-red/25 text-brand-red dark:text-red-200 text-[11px] font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-brand-live"></span> Aplikasi Aktif
+          </span>
+          <h3 id="modalTitle" class="mt-4 font-display font-extrabold text-2xl sm:text-3xl text-[#1E0F2C] dark:text-white">
+            T<span class="text-brand-red">rr</span>ack
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#544365] dark:text-white/75">
+            Modul kebugaran, gym workout tracker, dan nutrisi harian yang terintegrasi secara tampilan dengan Equilibrr. Tersedia langsung pada rute <strong>/trrack</strong>.
+          </p>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-semibold text-[#38234A] dark:text-white/85">
+            <div class="p-3.5 rounded-xl bg-brand-red/[0.05] dark:bg-white/[0.05] border border-brand-red/10 dark:border-white/10">Tracking Beban (kg) &amp; Repetisi</div>
+            <div class="p-3.5 rounded-xl bg-brand-red/[0.05] dark:bg-white/[0.05] border border-brand-red/10 dark:border-white/10">Database 65+ Menu Makanan Harian</div>
+            <div class="p-3.5 rounded-xl bg-brand-red/[0.05] dark:bg-white/[0.05] border border-brand-red/10 dark:border-white/10">Ilustrasi &amp; Library Gerakan</div>
+            <div class="p-3.5 rounded-xl bg-brand-red/[0.05] dark:bg-white/[0.05] border border-brand-red/10 dark:border-white/10">Tambah Gerakan Custom &amp; Upload</div>
+          </div>
+          <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            <a href="/trrack" class="flex-1 bg-brand-purple hover:bg-brand-red inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-white font-display font-bold text-sm transition-colors">
+              <span>Buka /trrack Sekarang</span><span>→</span>
+            </a>
+            <button type="button" onclick="closeAppModal()" class="px-5 py-3.5 rounded-2xl border border-brand-purple/20 dark:border-white/15 font-display font-bold text-sm text-brand-purple dark:text-white hover:bg-brand-purple/5">
+              Tutup
+            </button>
+          </div>
+        `;
+      } else {
+        const savedEmail = getPlanrrSavedEmail();
+        modalContent.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full badge-shimmer text-white text-[10px] font-bold uppercase tracking-wider">
+            Segera Hadir • Planrr
+          </span>
+          <h3 id="modalTitle" class="mt-4 font-display font-extrabold text-2xl sm:text-3xl text-[#1E0F2C] dark:text-white">
+            Plan<span class="text-brand-red">rr</span> Sedang Dirancang
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#544365] dark:text-white/75">
+            Pilar ketiga Equilibrr akan membantu Anda mengatur jadwal harian, menyusun milestone proyek, dan melacak kebiasaan penting agar seimbang dengan finansial dan kebugaran.
+          </p>
+          <div class="mt-5 p-4 rounded-2xl bg-brand-purple/[0.05] dark:bg-white/[0.05] border border-brand-purple/12 dark:border-white/10">
+            <div class="flex justify-between text-xs font-bold mb-2">
+              <span class="text-brand-purple dark:text-purple-200">Status Pengembangan</span>
+              <span class="text-brand-red">35% • Desain &amp; Arsitektur</span>
+            </div>
+            <div class="h-2 rounded-full bg-brand-purple/10 dark:bg-white/10 overflow-hidden">
+              <div class="h-full w-[35%] rounded-full" style="background: linear-gradient(90deg, #512D6D, #E4002B);"></div>
+            </div>
+          </div>
+
+          <form id="planrrWaitlistForm" class="mt-5 space-y-3" novalidate>
+            <label for="planrrEmailInput" class="block text-xs font-bold text-[#38234A] dark:text-white/85">
+              Catat email pengingat lokal di perangkat ini:
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="planrrEmailInput"
+                type="email"
+                placeholder="nama@email.com"
+                value="${savedEmail.replace(/"/g, '&quot;')}"
+                class="flex-1 px-4 py-3 rounded-xl border border-brand-purple/20 dark:border-white/15 bg-white dark:bg-surface-dark text-sm text-[#1E0F2C] dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-red"
+              />
+              <button type="submit" class="btn-gradient-brand px-5 py-3 rounded-xl text-white font-display font-bold text-sm shrink-0">
+                ${savedEmail ? 'Perbarui' : 'Simpan'}
+              </button>
+            </div>
+            <p class="text-[11px] leading-relaxed text-[#6E5B80] dark:text-white/50">
+              Catatan: Email ini disimpan secara lokal di browser Anda (<code>localStorage</code>) sampai server notifikasi resmi Planrr aktif.
+            </p>
+            <p id="planrrFormMsg" class="hidden text-xs font-semibold text-brand-red"></p>
+          </form>
+        `;
+
+        const form = document.getElementById('planrrWaitlistForm');
+        const input = document.getElementById('planrrEmailInput');
+        const msg = document.getElementById('planrrFormMsg');
+
+        if (form && input && msg) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = input.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(val)) {
+              msg.textContent = 'Mohon masukkan format alamat email yang valid.';
+              msg.classList.remove('hidden', 'text-emerald-600', 'dark:text-brand-live');
+              msg.classList.add('text-brand-red');
+              return;
+            }
+            try {
+              localStorage.setItem('equilibrr_planrr_interest', val);
+              msg.textContent = 'Minat Anda berhasil dicatat di perangkat ini. Sampai jumpa di rilis Planrr!';
+              msg.classList.remove('hidden', 'text-brand-red');
+              msg.classList.add('text-emerald-600', 'dark:text-brand-live');
+              refreshPlanrrCardButton();
+              showToast('Pengingat Planrr disimpan di browser!', 'success');
+            } catch (err) {
+              msg.textContent = 'Browser membatasi penyimpanan lokal, namun minat Anda sudah dicatat sementara.';
+              msg.classList.remove('hidden');
+            }
+          });
+        }
+      }
+
+      modalBackdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAppModal() {
+      if (!modalBackdrop) return;
+      modalBackdrop.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeAppModal();
+      });
+    }
+
+    // Tutup modal & dropdown saat menekan tombol Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAppModal();
+        closeLauncherMenu();
+      }
+    });
+
+    /**
+     * Garis progres scroll & bayangan header dinamis saat halaman digulir.
+     */
+    const progressEl = document.getElementById('scrollProgress');
+    const siteHeader = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      try {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressEl) progressEl.style.width = `${percent}%`;
+        if (siteHeader) {
+          siteHeader.classList.toggle('shadow-md', scrollTop > 16);
+        }
+      } catch (err) {
+        // Abaikan error scroll kalkulasi
+      }
+    }, { passive: true });
+
+    /**
+     * Animasi reveal halus saat elemen masuk layar (IntersectionObserver).
+     */
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      elements.forEach((el) => {
+        el.classList.add('reveal-ready');
+        observer.observe(el);
+      });
+    }
+
+    // Inisialisasi saat DOM selesai dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      syncLogoFallbacks();
+      refreshPlanrrCardButton();
+      initScrollReveal();
+    });
+  </script>
 </body>
 </html>
