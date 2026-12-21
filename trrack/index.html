@@ -960,7 +960,7 @@
     <!-- ==================== MODALS ==================== -->
 
     <!-- 1. Modal Exercise Picker (Dengan Gambar Contoh Gerakan) -->
-    <div id="modal-exercise-picker" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-exercise-picker')">
+    <div id="modal-exercise-picker" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-exercise-picker')">
         <div class="bg-white dark:bg-eq-darkCard w-full max-w-xl rounded-2xl border border-eq-purple/20 dark:border-eq-darkBorder shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
             <div class="p-4 border-b border-slate-200 dark:border-eq-darkBorder flex items-center justify-between">
                 <h3 class="font-montserrat font-bold text-base text-eq-purple dark:text-white">Pilih Gerakan Latihan</h3>
@@ -982,7 +982,7 @@
     </div>
 
     <!-- 2. Modal Tambah Gerakan Custom + Upload Gambar Contoh -->
-    <div id="modal-custom-exercise" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-custom-exercise')">
+    <div id="modal-custom-exercise" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-custom-exercise')">
         <div class="bg-white dark:bg-eq-darkCard w-full max-w-md rounded-2xl border border-eq-purple/20 dark:border-eq-darkBorder shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div class="p-4 border-b border-slate-200 dark:border-eq-darkBorder flex items-center justify-between">
                 <h3 class="font-montserrat font-bold text-base text-eq-purple dark:text-white">Tambah Gerakan Custom</h3>
@@ -1057,7 +1057,7 @@
     </div>
 
     <!-- 3. Modal Preview Gambar Contoh Gerakan -->
-    <div id="modal-exercise-preview" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-exercise-preview')">
+    <div id="modal-exercise-preview" class="hidden fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-exercise-preview')">
         <div class="bg-white dark:bg-eq-darkCard w-full max-w-lg rounded-2xl border border-eq-purple/25 dark:border-eq-darkBorder p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-2">
                 <div>
@@ -1589,7 +1589,7 @@
     </div>
 
     <!-- Custom Confirmation Modal -->
-    <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-confirm')">
+    <div id="modal-confirm" class="hidden fixed inset-0 z-[80] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-confirm')">
         <div class="bg-white dark:bg-eq-darkCard w-full max-w-sm rounded-2xl border border-eq-purple/20 dark:border-eq-darkBorder p-5 shadow-2xl space-y-4">
             <h3 id="confirm-title" class="font-montserrat font-bold text-base text-eq-purple dark:text-white">Konfirmasi</h3>
             <p id="confirm-message" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
@@ -1601,7 +1601,7 @@
     </div>
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 z-50 space-y-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 z-[90] space-y-2 pointer-events-none"></div>
 
     <!-- ==================== FIREBASE CLOUD SYNC BRIDGE (SDK 11.6.1) ==================== -->
     <script type="module">
@@ -1637,13 +1637,12 @@
         // dan sesi akun otomatis tersambung antara /trreasury dan /trrack!
         // =========================================================================
         const EQUILIBRR_FIREBASE_CONFIG = {
-            apiKey: "AIzaSyCWEeg8GmM_xu3lu4BAOCEkBgUK4Ke6-qw",
+            apiKey: "GANTI_DENGAN_API_KEY_DARI_TRREASURY",
             authDomain: "mryudhistira.firebaseapp.com",
             projectId: "mryudhistira",
             storageBucket: "mryudhistira.firebasestorage.app",
-            messagingSenderId: "418998527902",
-            appId: "1:418998527902:web:183e524ba5fe0adb3d988f",
-            measurementId: "G-E32GXH8TYW"
+            messagingSenderId: "GANTI_DENGAN_MESSAGING_SENDER_ID_DARI_TRREASURY",
+            appId: "GANTI_DENGAN_APP_ID_DARI_TRREASURY"
         };
 
         // Pastikan setiap segmen path Firestore valid (tidak mengandung '/', bukan '.' / '..', dan bukan pola __.*__)
