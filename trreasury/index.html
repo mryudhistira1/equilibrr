@@ -83,6 +83,48 @@
         .dark .custom-scroll::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.2); }
         .custom-scroll::-webkit-scrollbar-thumb:hover { background-color: rgba(81, 45, 109, 0.5); }
         .dark .custom-scroll::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.4); }
+
+        /* Hilangkan panah spinner bawaan pada input % agar tampilan tabel bersih & smooth */
+        input[type="number"].no-spinner::-webkit-outer-spin-button,
+        input[type="number"].no-spinner::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"].no-spinner {
+            -moz-appearance: textfield;
+        }
+
+        /* Tema & Ikon Kalender Kustom Cross-Browser (Ungu di Light Mode, Putih Murni di Dark Mode) */
+        html {
+            color-scheme: light;
+        }
+        html.dark {
+            color-scheme: dark;
+        }
+        input[type="month"],
+        input[type="date"] {
+            color-scheme: light;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23512D6D' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px 16px;
+            padding-right: 8px !important;
+        }
+        html.dark input[type="month"],
+        html.dark input[type="date"] {
+            color-scheme: dark;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
+        }
+        /* Sembunyikan indikator bawaan tepat di atas SVG agar tidak pernah tampil hitam atau dobel, namun tetap bisa diklik */
+        input[type="month"]::-webkit-calendar-picker-indicator,
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            opacity: 0;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            margin: 0;
+            padding: 0;
+        }
     </style>
 </head>
 <body class="text-run-purple dark:text-gray-100 bg-run-white dark:bg-dark-bg transition-colors duration-300 antialiased fixed inset-0 w-full flex flex-col md:flex-row overflow-hidden">
@@ -275,7 +317,7 @@
                                 <button type="button" id="dash-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <input type="month" id="dash-periode" class="min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <input type="month" id="dash-periode" class="min-w-[155px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                 <button type="button" id="dash-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
@@ -375,7 +417,7 @@
                                 <button type="button" id="plan-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <input type="month" id="plan-periode" class="min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <input type="month" id="plan-periode" class="min-w-[155px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                 <button type="button" id="plan-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
@@ -405,7 +447,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                             <div class="md:col-span-4">
                                 <label class="block text-xs font-bold text-run-purple/70 dark:text-gray-300 mb-1.5">Gaji Pokok (Rp)</label>
                                 <input type="text" inputmode="decimal" id="input-gaji-pokok" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3.5 text-sm font-extrabold text-run-purple dark:text-white focus:border-run-purple outline-none transition">
@@ -416,59 +458,71 @@
                                 <input type="text" inputmode="decimal" id="input-tukin" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3.5 text-sm font-extrabold text-run-purple dark:text-white focus:border-run-purple outline-none transition">
                                 <p class="text-[11px] text-run-purple/50 dark:text-gray-400 mt-1">Tersimpan: <span id="summary-tukin" class="font-bold">Rp 0,00</span></p>
                             </div>
-                            <div class="md:col-span-4">
-                                <span class="hidden md:block text-xs font-bold mb-1.5 invisible select-none" aria-hidden="true">Aksi</span>
-                                <button type="button" id="btn-save-income" class="w-full bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-2.5 px-5 border-2 border-transparent rounded-xl transition shadow-md text-sm">Simpan Pendapatan</button>
+                            <div class="md:col-span-4 flex flex-col gap-2.5">
+                                <button type="button" id="btn-save-income" class="w-full bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-2.5 px-4 rounded-xl transition shadow-md text-xs sm:text-sm">
+                                    Simpan Pendapatan
+                                </button>
+                                <label class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-run-purple/[0.04] dark:bg-dark-input border border-run-purple/10 dark:border-white/5 cursor-pointer select-none">
+                                    <div class="min-w-0">
+                                        <span class="block text-[11px] font-extrabold text-run-purple dark:text-white leading-tight">Limpahan Sisa Pos Lain</span>
+                                        <span class="block text-[10px] text-run-purple/55 dark:text-gray-400 leading-tight mt-0.5">Tambahkan sisa bersih ke Belanja</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span id="label-limpahan" class="text-[10px] font-bold uppercase tracking-wider text-run-purple/65 dark:text-gray-400">Nonaktif</span>
+                                        <div class="relative inline-flex items-center">
+                                            <input type="checkbox" id="toggle-limpahan" class="sr-only peer">
+                                            <div class="w-9 h-5 bg-run-purple/20 dark:bg-white/15 rounded-full peer peer-checked:bg-emerald-500 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow-sm after:transition-all peer-checked:after:translate-x-4"></div>
+                                        </div>
+                                    </div>
+                                </label>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Banner Fitur Limpahan Sisa Otomatis -->
-                    <div class="bg-gradient-to-r from-run-purple to-[#3d1d56] text-white p-5 rounded-3xl shadow-md mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div class="flex items-start sm:items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5 text-run-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="text-sm font-extrabold">Fitur Limpahan Sisa Otomatis</h4>
-                                <p class="text-xs text-white/75 mt-0.5">Jumlah bersih sisa anggaran (positif maupun negatif) dari realisasi pos lain akan <strong>otomatis &amp; seketika</strong> dialihkan ke Pengeluaran Belanja.</p>
-                            </div>
-                        </div>
-                        <label class="relative inline-flex items-center gap-2.5 cursor-pointer bg-white/10 px-4 py-2 rounded-2xl shrink-0 select-none">
-                            <span id="label-limpahan" class="text-xs font-extrabold uppercase tracking-wider">Nonaktif</span>
-                            <input type="checkbox" id="toggle-limpahan" class="sr-only peer">
-                            <span class="w-10 h-5 bg-white/25 rounded-full relative transition peer-checked:bg-green-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-5"></span>
-                        </label>
-                    </div>
-
-                    <!-- Tabel Rincian Pos Anggaran & Realisasi -->
+                    <!-- Rincian Pos Anggaran & Realisasi (Tampilan Tabel Halus Klasik) -->
                     <div class="bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden">
-                        <div class="p-6 border-b border-run-purple/10 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="p-5 sm:p-6 border-b border-run-purple/10 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                             <div>
                                 <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Rincian Pos Anggaran &amp; Realisasi</h3>
-                                <p class="text-xs text-run-purple/55 dark:text-gray-400 mt-0.5">Klik nama pos untuk mengubahnya, aktifkan <strong>Bagi Pos</strong> untuk memecah sub-pos, dan pastikan total alokasi = 100,00%</p>
+                                <p class="text-xs text-run-purple/55 dark:text-gray-400 mt-0.5">Ubah <strong>%</strong> atau klik nominal target untuk menyesuaikan dua arah, centang <strong>Bagi pos</strong> untuk sub-pos (Total harus 100,00%)</p>
                             </div>
                             <div class="flex items-center gap-2 w-full sm:w-auto">
-                                <button type="button" id="btn-add-main-pos" class="flex-1 sm:flex-initial bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-2.5 px-4 rounded-xl transition text-xs whitespace-nowrap">+ Tambah Pos</button>
-                                <button type="button" id="btn-save-all-plan" class="flex-1 sm:flex-initial bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-5 rounded-xl transition shadow-md text-xs whitespace-nowrap">Simpan Perubahan</button>
+                                <button type="button" id="btn-add-main-pos" class="flex-1 sm:flex-initial bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-2.5 px-4 rounded-xl transition text-xs whitespace-nowrap inline-flex items-center justify-center gap-1.5 shadow-sm">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                                    <span>Tambah Pos</span>
+                                </button>
+                                <button type="button" id="btn-save-all-plan" class="flex-1 sm:flex-initial bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-5 rounded-xl transition shadow-md text-xs whitespace-nowrap inline-flex items-center justify-center gap-1.5">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Simpan Perubahan</span>
+                                </button>
                             </div>
                         </div>
 
-                        <div id="plan-warning" class="hidden mx-6 mt-4 p-3.5 rounded-2xl bg-run-red/10 border border-run-red/25 text-run-red dark:text-[#ff6b84] text-xs font-bold space-y-1"></div>
+                        <div id="plan-warning" class="hidden mx-5 sm:mx-6 mt-4 p-3.5 rounded-2xl bg-run-red/10 border border-run-red/25 text-run-red dark:text-[#ff6b84] text-xs font-bold space-y-1"></div>
 
-                        <div class="overflow-x-auto">
+                        <div class="overflow-x-auto custom-scroll">
                             <table class="w-full text-left border-collapse">
                                 <thead>
                                     <tr class="border-b border-run-purple/10 dark:border-white/5 text-[11px] font-extrabold uppercase tracking-wider text-run-purple/55 dark:text-gray-400 bg-run-purple/[0.02] dark:bg-white/[0.02]">
-                                        <th class="p-4 min-w-[230px]">Nama Pos &amp; Opsi Bagi Pos</th>
-                                        <th class="p-4 w-32">% Alokasi</th>
-                                        <th class="p-4 w-40">Target Rencana (Rp)</th>
-                                        <th class="p-4 w-40">Realisasi (Rp)</th>
-                                        <th class="p-4 w-40">Sisa / Selisih (Rp)</th>
-                                        <th class="p-4 w-20 text-center">Aksi</th>
+                                        <th class="py-3.5 px-4 sm:px-6 min-w-[270px]">Pos Anggaran</th>
+                                        <th class="py-3.5 px-3 text-right w-28">% Alokasi</th>
+                                        <th class="py-3.5 px-4 text-right min-w-[165px]">Target Rencana (Rp)</th>
+                                        <th class="py-3.5 px-4 text-right min-w-[170px]">Realisasi (Rp)</th>
+                                        <th class="py-3.5 px-4 sm:px-6 text-right min-w-[155px]">Sisa / Selisih (Rp)</th>
                                     </tr>
                                 </thead>
                                 <tbody id="table-plan-body" class="divide-y divide-run-purple/10 dark:divide-white/5 text-sm"></tbody>
+                                <tfoot>
+                                    <tr class="bg-run-purple/[0.04] dark:bg-white/[0.03] border-t-2 border-run-purple/15 dark:border-white/10">
+                                        <td class="py-4 px-4 sm:px-6 text-xs font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Total Alokasi</td>
+                                        <td class="py-4 px-3 text-right">
+                                            <span id="plan-footer-pct" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">0,00%</span>
+                                        </td>
+                                        <td class="py-4 px-4 text-right text-xs sm:text-sm font-extrabold text-run-purple dark:text-white tabular-nums" id="plan-footer-target">Rp 0,00</td>
+                                        <td class="py-4 px-4 text-right text-xs sm:text-sm font-extrabold text-run-purple dark:text-white tabular-nums" id="plan-footer-real">Rp 0,00</td>
+                                        <td class="py-4 px-4 sm:px-6 text-right text-xs sm:text-sm font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400" id="plan-footer-sisa">Rp 0,00</td>
+                                    </tr>
+                                </tfoot>
                             </table>
                         </div>
                     </div>
@@ -488,7 +542,7 @@
                                 <button type="button" id="rencana-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <input type="month" id="rencana-periode" class="min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <input type="month" id="rencana-periode" class="min-w-[155px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                 <button type="button" id="rencana-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
@@ -795,7 +849,7 @@
                                 <button type="button" id="riwayat-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <input type="month" id="riwayat-periode" class="flex-1 max-w-[180px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <input type="month" id="riwayat-periode" class="flex-1 max-w-[190px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                 <button type="button" id="riwayat-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
@@ -834,7 +888,7 @@
                                 <button type="button" id="rep-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <input type="month" id="rep-periode-month" class="min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <input type="month" id="rep-periode-month" class="min-w-[155px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                 <button type="button" id="rep-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
@@ -1074,7 +1128,7 @@
                                     <button type="button" id="rd-imbal-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                     </button>
-                                    <input type="month" id="rd-imbal-month" class="flex-1 max-w-[170px] bg-run-white dark:bg-dark-card border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                    <input type="month" id="rd-imbal-month" class="flex-1 max-w-[180px] bg-run-white dark:bg-dark-card border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                     <button type="button" id="rd-imbal-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                     </button>
@@ -2666,30 +2720,66 @@
 
         function checkPlanPercentageWarnings() {
             const warnBox = document.getElementById('plan-warning');
-            if (!warnBox) return;
             const warnings = [];
 
             const totalMain = posList.reduce((acc, p) => acc + (parseFloat(p.pct) || 0), 0);
-            if (Math.abs(totalMain - 100) > 0.01) {
+            const isMainOk = Math.abs(totalMain - 100) <= 0.01;
+            if (!isMainOk) {
                 warnings.push(`Total persentase pos utama saat ini ${totalMain.toFixed(2).replace('.', ',')}% (seharusnya 100,00%).`);
             }
 
-            posList.forEach(p => {
+            // Sinkronkan lencana persentase total di footer tabel
+            const pctText = `${totalMain.toFixed(2).replace('.', ',')}%`;
+            const pctEl = document.getElementById('plan-footer-pct');
+            if (pctEl) {
+                pctEl.innerText = pctText;
+                pctEl.className = isMainOk
+                    ? "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                    : "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums bg-run-red/15 text-run-red dark:text-[#ff6b84]";
+            }
+
+            posList.forEach((p, posIdx) => {
                 if (p.hasSub && Array.isArray(p.subItems) && p.subItems.length > 0) {
                     const totalSub = p.subItems.reduce((acc, s) => acc + (parseFloat(s.pct) || 0), 0);
-                    if (Math.abs(totalSub - 100) > 0.01) {
+                    const isSubOk = Math.abs(totalSub - 100) <= 0.01;
+                    const subBadge = document.getElementById(`sub-pct-badge-${posIdx}`);
+                    if (subBadge) {
+                        subBadge.innerText = `Total sub-pos: ${totalSub.toFixed(2).replace('.', ',')}%`;
+                        subBadge.className = isSubOk
+                            ? "inline-block mt-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums"
+                            : "inline-block mt-1 text-[10px] font-bold text-run-red dark:text-[#ff6b84] tabular-nums";
+                    }
+                    if (!isSubOk) {
                         warnings.push(`Total sub-pos "${p.name}" saat ini ${totalSub.toFixed(2).replace('.', ',')}% (seharusnya 100,00%).`);
                     }
                 }
             });
 
+            if (!warnBox) return;
             if (warnings.length > 0) {
                 warnBox.classList.remove('hidden');
-                warnBox.innerHTML = warnings.map(w => `<div>• ${escapeHtml(w)}</div>`).join('');
+                warnBox.innerHTML = warnings.map(w => `
+                    <div class="flex items-start gap-2">
+                        <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <span>${escapeHtml(w)}</span>
+                    </div>
+                `).join('');
             } else {
                 warnBox.classList.add('hidden');
                 warnBox.innerHTML = '';
             }
+        }
+
+        function formatPctForInput(val) {
+            const num = parseFloat(val) || 0;
+            return Number.isInteger(num) ? String(num) : String(Math.round(num * 100) / 100);
+        }
+
+        function buildSisaTextClasses(val, isSub = false) {
+            const sizeCls = isSub ? "text-xs font-bold" : "text-xs sm:text-sm font-extrabold";
+            return val < 0
+                ? `${sizeCls} tabular-nums text-run-red dark:text-[#ff6b84]`
+                : `${sizeCls} tabular-nums text-emerald-600 dark:text-emerald-400`;
         }
 
         function renderPerencanaanTable() {
@@ -2700,8 +2790,6 @@
             const totalInc = (parseFloat(currentPlanData.gajiPokok) || 0) + (parseFloat(currentPlanData.tukin) || 0);
             const expenseRealTotal = getExpenseRealisasiBulan(currentPlanningMonth);
             const limpahanTotal = currentPlanData.isLimpahanAktif ? hitungLimpahan(totalInc, currentPlanData.realisasi || {}) : 0;
-
-            checkPlanPercentageWarnings();
 
             posList.forEach((pos, posIdx) => {
                 const posPlan = totalInc * ((parseFloat(pos.pct) || 0) / 100);
@@ -2720,90 +2808,113 @@
 
                 const posSisa = effPlan - posReal;
                 const tr = document.createElement('tr');
-                tr.className = pos.isExpense ? "bg-run-purple/[0.04] dark:bg-white/[0.03]" : "hover:bg-run-purple/[0.015] dark:hover:bg-white/[0.015]";
-                tr.innerHTML = `
-                    <td class="p-4 align-top">
-                        <div class="flex flex-col gap-2">
-                            <input type="text" data-pos-idx="${posIdx}" value="${escapeHtml(pos.name)}" ${pos.isExpense ? 'readonly title="Pos utama belanja terhubung ke Rekam Harian"' : ''} class="pos-name-input w-full bg-transparent border-b border-dashed border-run-purple/25 dark:border-white/20 focus:border-run-purple dark:focus:border-gray-300 text-sm font-extrabold text-run-purple dark:text-white outline-none py-0.5 ${pos.isExpense ? 'cursor-default border-transparent' : ''}">
-                            <div class="flex flex-wrap items-center gap-2">
-                                ${pos.isExpense
-                                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-run-red/10 text-run-red dark:text-[#ff6b84]">Tersambung Rekam Harian</span>`
-                                    : `
-                                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-bold text-run-purple/60 dark:text-gray-400 select-none">
-                                            <input type="checkbox" data-pos-idx="${posIdx}" class="pos-hassub-toggle accent-run-purple w-3.5 h-3.5 cursor-pointer" ${pos.hasSub ? 'checked' : ''}>
-                                            <span>Bagi Pos (Sub-Pos)</span>
-                                        </label>
-                                        ${pos.hasSub ? `<button type="button" data-pos-idx="${posIdx}" class="btn-add-sub text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple hover:text-white text-run-purple dark:text-gray-200 transition">+ Sub-Pos</button>` : ''}
-                                    `
-                                }
+                tr.className = pos.isExpense
+                    ? "bg-run-purple/[0.03] dark:bg-white/[0.03]"
+                    : "hover:bg-run-purple/[0.015] dark:hover:bg-white/[0.015] transition-colors";
+
+                let posColHtml = '';
+                if (pos.isExpense) {
+                    posColHtml = `
+                        <div class="font-extrabold text-sm text-run-purple dark:text-white">${escapeHtml(pos.name)}</div>
+                        <span class="block text-[11px] font-semibold text-run-purple/50 dark:text-gray-400 mt-0.5">Otomatis dari Rekam Harian</span>
+                    `;
+                } else {
+                    const totalSubPct = Array.isArray(pos.subItems) ? pos.subItems.reduce((acc, s) => acc + (parseFloat(s.pct) || 0), 0) : 0;
+                    const isSubOk = Math.abs(totalSubPct - 100) <= 0.01;
+                    posColHtml = `
+                        <div class="flex items-center justify-between gap-2">
+                            <input type="text" data-pos-idx="${posIdx}" value="${escapeHtml(pos.name)}" class="pos-name-input flex-1 min-w-0 bg-transparent border border-transparent hover:border-run-purple/15 focus:border-run-purple focus:bg-run-purple/[0.03] dark:focus:bg-dark-input rounded-lg px-2 py-1 -ml-2 text-sm font-bold text-run-purple dark:text-white outline-none transition">
+                            <div class="flex items-center gap-2 shrink-0">
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-run-purple/60 dark:text-gray-400 whitespace-nowrap select-none">
+                                    <input type="checkbox" data-pos-idx="${posIdx}" class="pos-hassub-toggle w-3.5 h-3.5 rounded accent-run-purple cursor-pointer" ${pos.hasSub ? 'checked' : ''}>
+                                    <span>Bagi pos</span>
+                                </label>
+                                ${pos.hasSub ? `
+                                    <button type="button" data-pos-idx="${posIdx}" class="btn-add-sub px-2 py-1 rounded-lg bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple hover:text-white text-run-purple dark:text-gray-200 text-[10px] font-bold transition whitespace-nowrap">+ Sub</button>
+                                ` : ''}
+                                <button type="button" data-pos-idx="${posIdx}" class="btn-del-pos p-1 text-run-red/60 hover:text-run-red hover:bg-run-red/10 rounded-lg transition shrink-0" title="Hapus Pos">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
                             </div>
                         </div>
-                    </td>
-                    <td class="p-4 align-top">
-                        <div class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-input rounded-xl px-2.5 py-2 border border-run-purple/10 dark:border-white/5">
-                            <input type="number" step="0.01" min="0" max="100" data-pos-idx="${posIdx}" value="${pos.pct}" class="pos-pct-input w-full bg-transparent text-xs font-extrabold text-run-purple dark:text-white outline-none text-right">
-                            <span class="text-xs font-bold text-run-purple/50 dark:text-gray-400">%</span>
+                        ${pos.hasSub && Array.isArray(pos.subItems) && pos.subItems.length > 0
+                            ? `<span id="sub-pct-badge-${posIdx}" class="inline-block mt-1 text-[10px] font-bold tabular-nums ${isSubOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-run-red dark:text-[#ff6b84]'}">Total sub-pos: ${totalSubPct.toFixed(2).replace('.', ',')}%</span>`
+                            : ''
+                        }
+                    `;
+                }
+
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 sm:px-6 align-middle">${posColHtml}</td>
+                    <td class="py-3.5 px-3 align-middle">
+                        <div class="flex items-center justify-end gap-1 ml-auto w-20 bg-run-purple/5 dark:bg-dark-input border border-run-purple/15 dark:border-white/10 rounded-xl px-2.5 py-1.5 focus-within:border-run-purple transition">
+                            <input type="number" step="0.01" min="0" max="100" data-pos-idx="${posIdx}" value="${formatPctForInput(pos.pct)}" class="pos-pct-input no-spinner w-full bg-transparent text-xs font-extrabold text-run-purple dark:text-white outline-none text-right tabular-nums">
+                            <span class="text-[11px] font-bold text-run-purple/50 dark:text-gray-400">%</span>
                         </div>
                     </td>
-                    <td class="p-4 align-top tabular-nums">
-                        <div class="text-xs font-extrabold text-run-purple dark:text-white" id="pos-plan-cell-${posIdx}">${formatRp(effPlan)}</div>
-                        ${pos.isExpense && currentPlanData.isLimpahanAktif ? `<div class="text-[10px] font-bold mt-1 ${limpahanTotal >= 0 ? 'text-green-600 dark:text-green-400' : 'text-run-red dark:text-[#ff6b84]'}" id="pos-limpahan-note">Dasar ${formatRp(posPlan)} ${limpahanTotal >= 0 ? '+' : ''}${formatRp(limpahanTotal)} limpahan</div>` : ''}
+                    <td class="py-3.5 px-4 align-middle text-right">
+                        <div class="flex items-center justify-end gap-1 rounded-xl px-2 py-1 border border-transparent hover:border-run-purple/15 focus-within:border-run-purple focus-within:bg-run-purple/5 dark:focus-within:bg-dark-input transition">
+                            <span class="text-[11px] font-semibold text-run-purple/60 dark:text-gray-400 shrink-0">Rp</span>
+                            <input type="text" inputmode="decimal" data-pos-idx="${posIdx}" value="${posPlan ? formatNumberForInput(posPlan, true) : ''}" placeholder="0,00" title="Klik untuk ubah target rencana (otomatis menyesuaikan %)" class="pos-target-input w-28 sm:w-32 bg-transparent text-xs sm:text-sm font-bold text-run-purple dark:text-white outline-none text-right tabular-nums">
+                        </div>
+                        ${pos.isExpense ? `<p id="pos-limpahan-note" class="mt-0.5 pr-2 text-[10px] font-bold text-right ${currentPlanData.isLimpahanAktif ? (limpahanTotal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-run-red dark:text-[#ff6b84]') : 'hidden'}">Efektif: ${formatRp(effPlan)} (${limpahanTotal >= 0 ? '+' : ''}${formatRp(limpahanTotal)})</p>` : ''}
                     </td>
-                    <td class="p-4 align-top">
+                    <td class="py-3.5 px-4 align-middle text-right">
                         ${(pos.isExpense || pos.hasSub)
-                            ? `<div class="text-xs font-extrabold text-run-purple dark:text-white py-2 tabular-nums" id="pos-real-cell-${posIdx}">${formatRp(posReal)}</div>`
-                            : `<div class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-input rounded-xl px-2.5 py-2 border border-run-purple/10 dark:border-white/5 focus-within:border-run-purple">
-                                <span class="text-[10px] font-bold text-run-purple/50 dark:text-gray-400">Rp</span>
-                                <input type="text" inputmode="decimal" data-pos-idx="${posIdx}" data-real-key="${escapeHtml(pos.id)}" value="${posReal ? formatNumberForInput(posReal, true) : ''}" placeholder="0,00" class="pos-real-input w-full bg-transparent text-xs font-extrabold text-run-purple dark:text-white outline-none text-right">
+                            ? `<span id="pos-real-cell-${posIdx}" class="text-xs sm:text-sm font-bold text-run-purple/85 dark:text-gray-200 tabular-nums pr-1">${formatRp(posReal)}</span>`
+                            : `<div class="flex items-center justify-end gap-1 ml-auto w-36 bg-run-purple/5 dark:bg-dark-input border border-run-purple/15 dark:border-white/10 rounded-xl px-2.5 py-1.5 focus-within:border-run-purple transition">
+                                    <span class="text-[10.5px] font-semibold text-run-purple/50 dark:text-gray-400 shrink-0">Rp</span>
+                                    <input type="text" inputmode="decimal" data-pos-idx="${posIdx}" data-real-key="${escapeHtml(pos.id)}" value="${posReal ? formatNumberForInput(posReal, true) : ''}" placeholder="0,00" class="pos-real-input w-full bg-transparent text-xs sm:text-sm font-bold text-run-purple dark:text-white outline-none text-right tabular-nums">
                                </div>`
                         }
                     </td>
-                    <td class="p-4 align-top tabular-nums">
-                        <span id="pos-sisa-cell-${posIdx}" class="inline-block text-xs font-extrabold ${posSisa < 0 ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400'}">${formatRp(posSisa)}</span>
-                    </td>
-                    <td class="p-4 align-top text-center">
-                        ${pos.isExpense
-                            ? `<span class="text-[10px] font-bold text-run-purple/40 dark:text-gray-500">Utama</span>`
-                            : `<button type="button" data-pos-idx="${posIdx}" class="btn-del-pos p-2 text-run-red/70 hover:text-run-red hover:bg-run-red/10 rounded-xl transition" title="Hapus Pos">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                               </button>`
-                        }
+                    <td class="py-3.5 px-4 sm:px-6 align-middle text-right">
+                        <span id="pos-sisa-cell-${posIdx}" class="${buildSisaTextClasses(posSisa, false)}">${formatRp(posSisa)}</span>
                     </td>
                 `;
                 tbody.appendChild(tr);
 
-                if (pos.hasSub && Array.isArray(pos.subItems)) {
+                // Baris Sub-Pos langsung sejajar rapi di dalam tabel yang sama
+                if (!pos.isExpense && pos.hasSub && Array.isArray(pos.subItems)) {
                     pos.subItems.forEach((sub, subIdx) => {
                         const subPlan = posPlan * ((parseFloat(sub.pct) || 0) / 100);
                         const subReal = getPosRealVal(currentPlanData.realisasi, pos.id, sub.id);
                         const subSisa = subPlan - subReal;
+
                         const subTr = document.createElement('tr');
-                        subTr.className = "bg-run-purple/[0.015] dark:bg-black/10";
+                        subTr.className = "bg-run-purple/[0.015] dark:bg-white/[0.015] hover:bg-run-purple/[0.03] dark:hover:bg-white/[0.03] transition-colors";
                         subTr.innerHTML = `
-                            <td class="py-2.5 pr-4 pl-10 align-middle">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-run-purple/35 dark:text-gray-500 font-bold text-xs">↳</span>
-                                    <input type="text" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" value="${escapeHtml(sub.name)}" class="sub-name-input w-full bg-transparent border-b border-dashed border-run-purple/20 dark:border-white/15 focus:border-run-purple text-xs font-semibold text-run-purple/90 dark:text-gray-200 outline-none py-0.5">
+                            <td class="py-2.5 pl-8 sm:pl-11 pr-4 align-middle">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                                        <span class="text-run-purple/35 dark:text-gray-500 text-xs select-none shrink-0">↳</span>
+                                        <input type="text" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" value="${escapeHtml(sub.name)}" class="sub-name-input flex-1 min-w-0 bg-transparent border border-transparent hover:border-run-purple/15 focus:border-run-purple focus:bg-run-purple/[0.03] dark:focus:bg-dark-input rounded-lg px-2 py-1 -ml-1 text-xs font-semibold text-run-purple/90 dark:text-gray-200 outline-none transition">
+                                    </div>
+                                    <button type="button" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" class="btn-del-sub p-1 text-run-red/55 hover:text-run-red hover:bg-run-red/10 rounded-lg transition shrink-0" title="Hapus Sub-Pos">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    </button>
                                 </div>
                             </td>
-                            <td class="py-2.5 px-4 align-middle">
-                                <div class="flex items-center gap-1 bg-run-white dark:bg-dark-card rounded-lg px-2 py-1.5 border border-run-purple/10 dark:border-white/5">
-                                    <input type="number" step="0.01" min="0" max="100" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" value="${sub.pct}" class="sub-pct-input w-full bg-transparent text-[11px] font-bold text-run-purple dark:text-white outline-none text-right">
-                                    <span class="text-[11px] font-bold text-run-purple/50 dark:text-gray-400">%</span>
+                            <td class="py-2.5 px-3 align-middle">
+                                <div class="flex items-center justify-end gap-1 ml-auto w-20 bg-run-purple/[0.04] dark:bg-dark-input border border-run-purple/10 dark:border-white/10 rounded-xl px-2 py-1 focus-within:border-run-purple transition">
+                                    <input type="number" step="0.01" min="0" max="100" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" value="${formatPctForInput(sub.pct)}" class="sub-pct-input no-spinner w-full bg-transparent text-xs font-bold text-run-purple/90 dark:text-gray-200 outline-none text-right tabular-nums">
+                                    <span class="text-[10.5px] font-bold text-run-purple/45 dark:text-gray-500">%</span>
                                 </div>
                             </td>
-                            <td class="py-2.5 px-4 align-middle tabular-nums text-[11px] font-bold text-run-purple/80 dark:text-gray-300" id="sub-plan-cell-${posIdx}-${subIdx}">${formatRp(subPlan)}</td>
-                            <td class="py-2.5 px-4 align-middle">
-                                <div class="flex items-center gap-1 bg-run-white dark:bg-dark-card rounded-lg px-2 py-1.5 border border-run-purple/10 dark:border-white/5 focus-within:border-run-purple">
-                                    <span class="text-[10px] font-bold text-run-purple/50 dark:text-gray-400">Rp</span>
-                                    <input type="text" inputmode="decimal" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" data-real-key="${escapeHtml(sub.id)}" value="${subReal ? formatNumberForInput(subReal, true) : ''}" placeholder="0,00" class="sub-real-input w-full bg-transparent text-[11px] font-bold text-run-purple dark:text-white outline-none text-right">
+                            <td class="py-2.5 px-4 align-middle text-right">
+                                <div class="flex items-center justify-end gap-1 rounded-xl px-2 py-1 border border-transparent hover:border-run-purple/15 focus-within:border-run-purple focus-within:bg-run-purple/5 dark:focus-within:bg-dark-input transition">
+                                    <span class="text-[10px] font-semibold text-run-purple/50 dark:text-gray-500 shrink-0">Rp</span>
+                                    <input type="text" inputmode="decimal" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" value="${subPlan ? formatNumberForInput(subPlan, true) : ''}" placeholder="0,00" title="Klik untuk ubah target sub-pos (otomatis menyesuaikan %)" class="sub-target-input w-28 sm:w-32 bg-transparent text-xs font-semibold text-run-purple/80 dark:text-gray-300 outline-none text-right tabular-nums">
                                 </div>
                             </td>
-                            <td class="py-2.5 px-4 align-middle tabular-nums text-[11px] font-bold ${subSisa < 0 ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400'}" id="sub-sisa-cell-${posIdx}-${subIdx}">${formatRp(subSisa)}</td>
-                            <td class="py-2.5 px-4 align-middle text-center">
-                                <button type="button" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" class="btn-del-sub p-1.5 text-run-red/60 hover:text-run-red rounded-lg transition" title="Hapus Sub-Pos">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                </button>
+                            <td class="py-2.5 px-4 align-middle text-right">
+                                <div class="flex items-center justify-end gap-1 ml-auto w-36 bg-run-purple/[0.04] dark:bg-dark-input border border-run-purple/10 dark:border-white/10 rounded-xl px-2.5 py-1 focus-within:border-run-purple transition">
+                                    <span class="text-[10px] font-semibold text-run-purple/45 dark:text-gray-500 shrink-0">Rp</span>
+                                    <input type="text" inputmode="decimal" data-pos-idx="${posIdx}" data-sub-idx="${subIdx}" data-real-key="${escapeHtml(sub.id)}" value="${subReal ? formatNumberForInput(subReal, true) : ''}" placeholder="0,00" class="sub-real-input w-full bg-transparent text-xs font-bold text-run-purple/90 dark:text-gray-100 outline-none text-right tabular-nums">
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-4 sm:px-6 align-middle text-right">
+                                <span id="sub-sisa-cell-${posIdx}-${subIdx}" class="${buildSisaTextClasses(subSisa, true)}">${formatRp(subSisa)}</span>
                             </td>
                         `;
                         tbody.appendChild(subTr);
@@ -2811,19 +2922,58 @@
                 }
             });
 
+            checkPlanPercentageWarnings();
+            updatePlanFooterTotals(totalInc, expenseRealTotal, limpahanTotal);
             attachPlanTableListeners();
         }
 
-        function refreshPlanTableCalculationsOnly() {
+        function updatePlanFooterTotals(totalInc, expenseRealTotal, limpahanTotal) {
+            let totalTarget = 0;
+            let totalReal = 0;
+            posList.forEach(pos => {
+                const posPlan = totalInc * ((parseFloat(pos.pct) || 0) / 100);
+                const effPlan = pos.isExpense ? (posPlan + limpahanTotal) : posPlan;
+                totalTarget += effPlan;
+                if (pos.isExpense) {
+                    totalReal += expenseRealTotal;
+                } else if (pos.hasSub && Array.isArray(pos.subItems) && pos.subItems.length > 0) {
+                    pos.subItems.forEach(sub => {
+                        totalReal += getPosRealVal(currentPlanData.realisasi, pos.id, sub.id);
+                    });
+                } else {
+                    totalReal += getPosRealVal(currentPlanData.realisasi, pos.id);
+                }
+            });
+            const totalSisa = totalTarget - totalReal;
+
+            const ftEl = document.getElementById('plan-footer-target');
+            if (ftEl) ftEl.innerText = formatRp(totalTarget);
+            const frEl = document.getElementById('plan-footer-real');
+            if (frEl) frEl.innerText = formatRp(totalReal);
+            const fsEl = document.getElementById('plan-footer-sisa');
+            if (fsEl) {
+                fsEl.innerText = formatRp(totalSisa);
+                fsEl.className = buildSisaTextClasses(totalSisa, false);
+            }
+        }
+
+        function refreshPlanTableCalculationsOnly(skipEl = null) {
             const totalInc = (parseFloat(currentPlanData.gajiPokok) || 0) + (parseFloat(currentPlanData.tukin) || 0);
             const expenseRealTotal = getExpenseRealisasiBulan(currentPlanningMonth);
             const limpahanTotal = currentPlanData.isLimpahanAktif ? hitungLimpahan(totalInc, currentPlanData.realisasi || {}) : 0;
 
-            checkPlanPercentageWarnings();
-
             posList.forEach((pos, posIdx) => {
                 const posPlan = totalInc * ((parseFloat(pos.pct) || 0) / 100);
                 const effPlan = pos.isExpense ? (posPlan + limpahanTotal) : posPlan;
+
+                const posPctEl = document.querySelector(`.pos-pct-input[data-pos-idx="${posIdx}"]`);
+                if (posPctEl && posPctEl !== skipEl) {
+                    posPctEl.value = formatPctForInput(pos.pct);
+                }
+                const posTargetEl = document.querySelector(`.pos-target-input[data-pos-idx="${posIdx}"]`);
+                if (posTargetEl && posTargetEl !== skipEl) {
+                    posTargetEl.value = posPlan ? formatNumberForInput(posPlan, true) : '';
+                }
 
                 let posReal = 0;
                 if (pos.isExpense) {
@@ -2833,13 +2983,20 @@
                         const subPlan = posPlan * ((parseFloat(sub.pct) || 0) / 100);
                         const subReal = getPosRealVal(currentPlanData.realisasi, pos.id, sub.id);
                         posReal += subReal;
-                        const spEl = document.getElementById(`sub-plan-cell-${posIdx}-${subIdx}`);
+
+                        const subPctEl = document.querySelector(`.sub-pct-input[data-pos-idx="${posIdx}"][data-sub-idx="${subIdx}"]`);
+                        if (subPctEl && subPctEl !== skipEl) {
+                            subPctEl.value = formatPctForInput(sub.pct);
+                        }
+                        const subTargetEl = document.querySelector(`.sub-target-input[data-pos-idx="${posIdx}"][data-sub-idx="${subIdx}"]`);
+                        if (subTargetEl && subTargetEl !== skipEl) {
+                            subTargetEl.value = subPlan ? formatNumberForInput(subPlan, true) : '';
+                        }
                         const ssEl = document.getElementById(`sub-sisa-cell-${posIdx}-${subIdx}`);
-                        if (spEl) spEl.innerText = formatRp(subPlan);
                         if (ssEl) {
                             const subSisa = subPlan - subReal;
                             ssEl.innerText = formatRp(subSisa);
-                            ssEl.className = `py-2.5 px-4 align-middle tabular-nums text-[11px] font-bold ${subSisa < 0 ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400'}`;
+                            ssEl.className = buildSisaTextClasses(subSisa, true);
                         }
                     });
                 } else {
@@ -2847,21 +3004,26 @@
                 }
 
                 const posSisa = effPlan - posReal;
-                const pEl = document.getElementById(`pos-plan-cell-${posIdx}`);
-                if (pEl) pEl.innerText = formatRp(effPlan);
                 const lEl = document.getElementById('pos-limpahan-note');
                 if (pos.isExpense && lEl) {
-                    lEl.innerText = `Dasar ${formatRp(posPlan)} ${limpahanTotal >= 0 ? '+' : ''}${formatRp(limpahanTotal)} limpahan`;
-                    lEl.className = `text-[10px] font-bold mt-1 ${limpahanTotal >= 0 ? 'text-green-600 dark:text-green-400' : 'text-run-red dark:text-[#ff6b84]'}`;
+                    if (currentPlanData.isLimpahanAktif) {
+                        lEl.innerText = `Efektif: ${formatRp(effPlan)} (${limpahanTotal >= 0 ? '+' : ''}${formatRp(limpahanTotal)})`;
+                        lEl.className = `mt-0.5 pr-2 text-[10px] font-bold text-right ${limpahanTotal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-run-red dark:text-[#ff6b84]'}`;
+                    } else {
+                        lEl.className = 'hidden';
+                    }
                 }
                 const rEl = document.getElementById(`pos-real-cell-${posIdx}`);
                 if (rEl) rEl.innerText = formatRp(posReal);
                 const sEl = document.getElementById(`pos-sisa-cell-${posIdx}`);
                 if (sEl) {
                     sEl.innerText = formatRp(posSisa);
-                    sEl.className = `inline-block text-xs font-extrabold ${posSisa < 0 ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400'}`;
+                    sEl.className = buildSisaTextClasses(posSisa, false);
                 }
             });
+
+            checkPlanPercentageWarnings();
+            updatePlanFooterTotals(totalInc, expenseRealTotal, limpahanTotal);
         }
 
         function attachPlanTableListeners() {
@@ -2879,8 +3041,24 @@
                     const idx = parseInt(this.dataset.posIdx, 10);
                     if (posList[idx]) {
                         posList[idx].pct = parseFloat(this.value) || 0;
-                        refreshPlanTableCalculationsOnly();
+                        refreshPlanTableCalculationsOnly(this);
                     }
+                });
+            });
+
+            document.querySelectorAll('.pos-target-input').forEach(inp => {
+                inp.addEventListener('input', function () {
+                    this.value = formatCurrencyLiveValue(this.value);
+                    const idx = parseInt(this.dataset.posIdx, 10);
+                    if (!posList[idx]) return;
+                    const totalInc = (parseFloat(currentPlanData.gajiPokok) || 0) + (parseFloat(currentPlanData.tukin) || 0);
+                    const nominal = parseRupiahInput(this.value);
+                    posList[idx].pct = totalInc > 0 ? Math.round((nominal / totalInc) * 10000) / 100 : 0;
+                    refreshPlanTableCalculationsOnly(this);
+                });
+                inp.addEventListener('blur', function () {
+                    const val = parseRupiahInput(this.value);
+                    this.value = val ? formatNumberForInput(val, true) : '';
                 });
             });
 
@@ -2949,8 +3127,26 @@
                     const sIdx = parseInt(this.dataset.subIdx, 10);
                     if (posList[pIdx]?.subItems?.[sIdx]) {
                         posList[pIdx].subItems[sIdx].pct = parseFloat(this.value) || 0;
-                        refreshPlanTableCalculationsOnly();
+                        refreshPlanTableCalculationsOnly(this);
                     }
+                });
+            });
+
+            document.querySelectorAll('.sub-target-input').forEach(inp => {
+                inp.addEventListener('input', function () {
+                    this.value = formatCurrencyLiveValue(this.value);
+                    const pIdx = parseInt(this.dataset.posIdx, 10);
+                    const sIdx = parseInt(this.dataset.subIdx, 10);
+                    if (!posList[pIdx]?.subItems?.[sIdx]) return;
+                    const totalInc = (parseFloat(currentPlanData.gajiPokok) || 0) + (parseFloat(currentPlanData.tukin) || 0);
+                    const posBase = totalInc * ((parseFloat(posList[pIdx].pct) || 0) / 100);
+                    const nominal = parseRupiahInput(this.value);
+                    posList[pIdx].subItems[sIdx].pct = posBase > 0 ? Math.round((nominal / posBase) * 10000) / 100 : 0;
+                    refreshPlanTableCalculationsOnly(this);
+                });
+                inp.addEventListener('blur', function () {
+                    const val = parseRupiahInput(this.value);
+                    this.value = val ? formatNumberForInput(val, true) : '';
                 });
             });
 
@@ -2960,7 +3156,7 @@
                     const key = this.dataset.realKey;
                     if (!currentPlanData.realisasi) currentPlanData.realisasi = {};
                     currentPlanData.realisasi[key] = parseRupiahInput(this.value);
-                    refreshPlanTableCalculationsOnly();
+                    refreshPlanTableCalculationsOnly(this);
                 });
                 inp.addEventListener('blur', function () {
                     const val = parseRupiahInput(this.value);
@@ -4376,7 +4572,7 @@
         }
 
         // ----------------------------------------------------
-        // LOGIKA MENU LAPORAN (LABA RUGI STRUKTUR BARU & REALISASI)
+        // LOGIKA MENU LAPORAN (LABA RUGI BERBASIS REALISASI & REALISASI ANGGARAN)
         // ----------------------------------------------------
         let reportType = 'labarugi'; // 'labarugi' | 'realisasi'
         let reportPeriodMode = 'month'; // 'month' | 'range'
@@ -4601,56 +4797,46 @@
             const container = document.getElementById('report-content-body');
 
             if (reportType === 'labarugi') {
-                // ========== LAPORAN LABA RUGI (STRUKTUR BARU) ==========
+                // ========== LAPORAN LABA RUGI (PEMBAGIAN POS BERBASIS REALISASI) ==========
                 // 1. Pendapatan Utama (Gaji Pokok & Tukin)
                 const totalPendapatanUtama = totalGajiPokok + totalTukin;
 
-                // 2. Pembagian Pos (selain Pengeluaran Belanja) -> menghasilkan Pos Pengeluaran Belanja
+                // 2. Pembagian Pos berdasarkan REALISASI (selain Pengeluaran Belanja)
+                // Tanpa Penyesuaian Limpahan Sisa Pos Lain karena langsung memakai realisasi aktual
                 const pembagianPosRows = [];
-                let sumPembagianPosBase = 0;
-                let totalLimpahanAllMonths = 0;
+                let totalPembagianPosReal = 0;
 
                 posList.forEach(pos => {
                     if (pos.isExpense) return;
-                    let posBase = 0;
+                    let posReal = 0;
                     const subRows = [];
-
-                    months.forEach(ym => {
-                        const p = reportPlanDocsCache[ym] || { gajiPokok: 0, tukin: 0, isLimpahanAktif: false, realisasi: {} };
-                        const inc = (p.gajiPokok || 0) + (p.tukin || 0);
-                        posBase += inc * ((parseFloat(pos.pct) || 0) / 100);
-                    });
 
                     if (pos.hasSub && Array.isArray(pos.subItems) && pos.subItems.length > 0) {
                         pos.subItems.forEach(sub => {
-                            let subBase = 0;
+                            let subReal = 0;
                             months.forEach(ym => {
-                                const p = reportPlanDocsCache[ym] || { gajiPokok: 0, tukin: 0 };
-                                const inc = (p.gajiPokok || 0) + (p.tukin || 0);
-                                subBase += (inc * ((parseFloat(pos.pct) || 0) / 100)) * ((parseFloat(sub.pct) || 0) / 100);
+                                const p = reportPlanDocsCache[ym] || { realisasi: {} };
+                                subReal += getPosRealVal(p.realisasi, pos.id, sub.id);
                             });
-                            if (!reportHideZero || Math.abs(subBase) > 0.001) {
-                                subRows.push({ label: sub.name, pct: parseFloat(sub.pct) || 0, val: subBase });
+                            posReal += subReal;
+                            if (!reportHideZero || Math.abs(subReal) > 0.001) {
+                                subRows.push({ label: sub.name, val: subReal });
                             }
+                        });
+                    } else {
+                        months.forEach(ym => {
+                            const p = reportPlanDocsCache[ym] || { realisasi: {} };
+                            posReal += getPosRealVal(p.realisasi, pos.id);
                         });
                     }
 
-                    sumPembagianPosBase += posBase;
-                    if (!reportHideZero || Math.abs(posBase) > 0.001 || subRows.length > 0) {
-                        pembagianPosRows.push({ label: pos.name, pct: parseFloat(pos.pct) || 0, val: posBase, subRows });
+                    totalPembagianPosReal += posReal;
+                    if (!reportHideZero || Math.abs(posReal) > 0.001 || subRows.length > 0) {
+                        pembagianPosRows.push({ label: pos.name, val: posReal, subRows });
                     }
                 });
 
-                months.forEach(ym => {
-                    const p = reportPlanDocsCache[ym] || { gajiPokok: 0, tukin: 0, isLimpahanAktif: false, realisasi: {} };
-                    const inc = (p.gajiPokok || 0) + (p.tukin || 0);
-                    if (p.isLimpahanAktif) {
-                        totalLimpahanAllMonths += hitungLimpahan(inc, p.realisasi || {});
-                    }
-                });
-
-                const totalPembagianPosNet = sumPembagianPosBase - totalLimpahanAllMonths;
-                const posPengeluaranBelanja = totalPendapatanUtama - totalPembagianPosNet;
+                const posPengeluaranBelanja = totalPendapatanUtama - totalPembagianPosReal;
 
                 // 3. Beban dikelompokkan berdasarkan grup induk (tanpa 1X/2X/3X)
                 const groups = {};
@@ -4702,10 +4888,19 @@
                     title: titleStr,
                     period: getReportPeriodText(),
                     owner: ownerName,
-                    totalGajiPokok, totalTukin, totalPendapatanUtama,
-                    pembagianPosRows, totalLimpahanAllMonths, totalPembagianPosNet, posPengeluaranBelanja,
-                    bebanGroups, sumBeban, labaRugiOperasional,
-                    lainIncomeRows, sumPendapatanLain, totalPenguranganKhusus, netLainLain,
+                    totalGajiPokok,
+                    totalTukin,
+                    totalPendapatanUtama,
+                    pembagianPosRows,
+                    totalPembagianPosReal,
+                    posPengeluaranBelanja,
+                    bebanGroups,
+                    sumBeban,
+                    labaRugiOperasional,
+                    lainIncomeRows,
+                    sumPendapatanLain,
+                    totalPenguranganKhusus,
+                    netLainLain,
                     labaRugiBersih
                 };
 
@@ -4729,7 +4924,7 @@
                     </tr>
                 `;
 
-                // Seksi 2: Pembagian Pos -> Pos Pengeluaran Belanja
+                // Seksi 2: Pembagian Pos (Realisasi) -> Pos Pengeluaran Belanja
                 rowsHtml += `
                     <tr class="bg-run-purple text-white font-extrabold">
                         <td class="py-2.5 px-4 text-xs uppercase tracking-wider">Pembagian Pos</td>
@@ -4739,32 +4934,23 @@
                 pembagianPosRows.forEach(pr => {
                     rowsHtml += `
                         <tr class="border-b border-run-purple/10 dark:border-white/5 bg-run-purple/[0.03] dark:bg-white/[0.03]">
-                            <td class="py-2 px-6 text-xs sm:text-sm font-bold text-run-purple dark:text-gray-100">${escapeHtml(pr.label)} <span class="text-[11px] font-semibold text-run-purple/55 dark:text-gray-400">(${pr.pct.toFixed(2).replace('.', ',')}%)</span></td>
+                            <td class="py-2 px-6 text-xs sm:text-sm font-bold text-run-purple dark:text-gray-100">${escapeHtml(pr.label)}</td>
                             <td class="py-2 px-4 text-right text-xs sm:text-sm font-bold tabular-nums text-run-red dark:text-[#ff6b84]">(${formatRp(pr.val)})</td>
                         </tr>
                     `;
                     pr.subRows.forEach(sr => {
                         rowsHtml += `
                             <tr class="border-b border-run-purple/5 dark:border-white/5">
-                                <td class="py-1.5 px-10 text-[11px] sm:text-xs italic text-run-purple/65 dark:text-gray-400">↳ ${escapeHtml(sr.label)} (${sr.pct.toFixed(2).replace('.', ',')}%)</td>
+                                <td class="py-1.5 px-10 text-[11px] sm:text-xs italic text-run-purple/65 dark:text-gray-400">↳ ${escapeHtml(sr.label)}</td>
                                 <td class="py-1.5 px-4 text-right text-[11px] sm:text-xs italic tabular-nums text-run-purple/60 dark:text-gray-400">${formatRp(sr.val)}</td>
                             </tr>
                         `;
                     });
                 });
-                if (Math.abs(totalLimpahanAllMonths) > 0.005) {
-                    const isPlus = totalLimpahanAllMonths > 0;
-                    rowsHtml += `
-                        <tr class="border-b border-run-purple/10 dark:border-white/5">
-                            <td class="py-2 px-6 text-xs sm:text-sm font-semibold text-run-purple dark:text-gray-200">Penyesuaian Limpahan Sisa Pos Lain</td>
-                            <td class="py-2 px-4 text-right text-xs sm:text-sm font-semibold tabular-nums ${isPlus ? 'text-green-700 dark:text-green-400' : 'text-run-red dark:text-[#ff6b84]'}">${isPlus ? `+${formatRp(totalLimpahanAllMonths)}` : `(${formatRp(Math.abs(totalLimpahanAllMonths))})`}</td>
-                        </tr>
-                    `;
-                }
                 rowsHtml += `
                     <tr class="bg-run-purple/10 dark:bg-white/10 font-extrabold border-b border-run-purple/20 dark:border-white/20">
                         <td class="py-2.5 px-4 text-xs sm:text-sm text-run-purple dark:text-white">Total Pembagian Pos</td>
-                        <td class="py-2.5 px-4 text-right text-xs sm:text-sm tabular-nums text-run-red dark:text-[#ff6b84]">${totalPembagianPosNet >= 0 ? `(${formatRp(totalPembagianPosNet)})` : formatRp(Math.abs(totalPembagianPosNet))}</td>
+                        <td class="py-2.5 px-4 text-right text-xs sm:text-sm tabular-nums text-run-red dark:text-[#ff6b84]">${totalPembagianPosReal >= 0 ? `(${formatRp(totalPembagianPosReal)})` : formatRp(Math.abs(totalPembagianPosReal))}</td>
                     </tr>
                     <tr class="bg-run-purple/[0.16] dark:bg-purple-500/20 font-extrabold border-b-2 border-run-purple/30 dark:border-purple-400/30">
                         <td class="py-3 px-4 text-xs sm:text-sm uppercase text-run-purple dark:text-white">Pos Pengeluaran Belanja</td>
@@ -5169,30 +5355,23 @@
                     if (!reportHideZero || rep.totalTukin > 0) body.push(['   Tunjangan Kinerja', formatRp(rep.totalTukin)]);
                     body.push([{ content: 'Total Pendapatan Utama', styles: { fillColor: [238, 232, 244], fontStyle: 'bold' } }, { content: formatRp(rep.totalPendapatanUtama), styles: { fillColor: [238, 232, 244], fontStyle: 'bold', halign: 'right' } }]);
 
-                    // 2. Pembagian Pos -> Pos Pengeluaran Belanja
+                    // 2. Pembagian Pos (Realisasi) -> Pos Pengeluaran Belanja
                     body.push([{ content: 'PEMBAGIAN POS', colSpan: 2, styles: { fillColor: brandPurple, textColor: 255, fontStyle: 'bold' } }]);
                     rep.pembagianPosRows.forEach(pr => {
                         body.push([
-                            { content: `   ${pr.label} (${pr.pct.toFixed(2).replace('.', ',')}%)`, styles: { fontStyle: 'bold', fillColor: [248, 245, 251] } },
+                            { content: `   ${pr.label}`, styles: { fontStyle: 'bold', fillColor: [248, 245, 251] } },
                             { content: `(${formatRp(pr.val)})`, styles: { fontStyle: 'bold', fillColor: [248, 245, 251], textColor: brandRed, halign: 'right' } }
                         ]);
                         pr.subRows.forEach(sr => {
                             body.push([
-                                { content: `      - ${sr.label} (${sr.pct.toFixed(2).replace('.', ',')}%)`, styles: { fontStyle: 'italic', fontSize: 7.5, textColor: [110, 95, 125] } },
+                                { content: `      - ${sr.label}`, styles: { fontStyle: 'italic', fontSize: 7.5, textColor: [110, 95, 125] } },
                                 { content: formatRp(sr.val), styles: { fontStyle: 'italic', fontSize: 7.5, textColor: [110, 95, 125], halign: 'right' } }
                             ]);
                         });
                     });
-                    if (Math.abs(rep.totalLimpahanAllMonths) > 0.005) {
-                        const isPlus = rep.totalLimpahanAllMonths > 0;
-                        body.push([
-                            '   Penyesuaian Limpahan Sisa Pos Lain',
-                            { content: isPlus ? `+${formatRp(rep.totalLimpahanAllMonths)}` : `(${formatRp(Math.abs(rep.totalLimpahanAllMonths))})`, styles: { halign: 'right', textColor: isPlus ? [22, 128, 61] : brandRed } }
-                        ]);
-                    }
                     body.push([
                         { content: 'Total Pembagian Pos', styles: { fillColor: [238, 232, 244], fontStyle: 'bold' } },
-                        { content: rep.totalPembagianPosNet >= 0 ? `(${formatRp(rep.totalPembagianPosNet)})` : formatRp(Math.abs(rep.totalPembagianPosNet)), styles: { fillColor: [238, 232, 244], fontStyle: 'bold', textColor: brandRed, halign: 'right' } }
+                        { content: rep.totalPembagianPosReal >= 0 ? `(${formatRp(rep.totalPembagianPosReal)})` : formatRp(Math.abs(rep.totalPembagianPosReal)), styles: { fillColor: [238, 232, 244], fontStyle: 'bold', textColor: brandRed, halign: 'right' } }
                     ]);
                     body.push([
                         { content: 'POS PENGELUARAN BELANJA', styles: { fillColor: [228, 219, 237], fontStyle: 'bold' } },
