@@ -504,18 +504,6 @@
                                     </tr>
                                 </thead>
                                 <tbody id="table-plan-body" class="divide-y divide-run-purple/10 dark:divide-white/5 text-sm"></tbody>
-                                <tfoot>
-                                    <tr class="bg-run-purple/[0.045] dark:bg-white/[0.03] border-t-2 border-run-purple/15 dark:border-white/10">
-                                        <td class="py-4 pl-5 sm:pl-6 pr-4 text-xs font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Total Alokasi</td>
-                                        <td class="py-4 px-3 text-center">
-                                            <span id="plan-footer-pct" class="text-xs font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">0,00%</span>
-                                        </td>
-                                        <td class="py-4 px-4 text-right text-xs sm:text-sm font-extrabold text-run-purple dark:text-white tabular-nums whitespace-nowrap" id="plan-footer-target">Rp 0,00</td>
-                                        <td class="py-4 px-4 text-right text-xs sm:text-sm font-extrabold text-run-purple dark:text-white tabular-nums whitespace-nowrap" id="plan-footer-real">Rp 0,00</td>
-                                        <td class="py-4 px-4 text-right text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap text-emerald-600 dark:text-emerald-400" id="plan-footer-sisa">Rp 0,00</td>
-                                        <td class="py-4 pr-4 pl-1 w-11"></td>
-                                    </tr>
-                                </tfoot>
                             </table>
                         </div>
 
@@ -2827,7 +2815,7 @@
                 if (pos.isExpense) {
                     posColHtml = `
                         <div class="font-extrabold text-sm text-run-purple dark:text-white">${escapeHtml(pos.name)}</div>
-                        <span class="block text-[11px] font-semibold text-run-purple/50 dark:text-gray-400 mt-0.5">Otomatis dari Rekam Harian</span>
+                        <p id="pos-limpahan-note" title="Budget efektif: ${formatRp(effPlan)}" class="mt-0.5 text-[10.5px] font-bold tabular-nums whitespace-nowrap ${currentPlanData.isLimpahanAktif ? (limpahanTotal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-run-red dark:text-[#ff6b84]') : 'hidden'}">Limpahan ${limpahanTotal > 0 ? '+' : ''}${formatRp(limpahanTotal)}</p>
                     `;
                 } else {
                     const totalSubPct = Array.isArray(pos.subItems) ? pos.subItems.reduce((acc, s) => acc + (parseFloat(s.pct) || 0), 0) : 0;
@@ -2868,7 +2856,6 @@
                             <span class="text-[11px] font-semibold text-run-purple/60 dark:text-gray-400 shrink-0">Rp</span>
                             <input type="text" inputmode="decimal" data-pos-idx="${posIdx}" value="${posPlan ? formatNumberForInput(posPlan, true) : ''}" placeholder="0,00" title="Klik untuk ubah target rencana (otomatis menyesuaikan %)" class="pos-target-input w-28 sm:w-32 bg-transparent text-xs sm:text-sm font-bold text-run-purple dark:text-white outline-none text-right tabular-nums">
                         </div>
-                        ${pos.isExpense ? `<p id="pos-limpahan-note" title="Budget efektif: ${formatRp(effPlan)}" class="mt-0.5 pr-1.5 text-[10.5px] font-bold text-right tabular-nums whitespace-nowrap ${currentPlanData.isLimpahanAktif ? (limpahanTotal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-run-red dark:text-[#ff6b84]') : 'hidden'}">Limpahan ${limpahanTotal > 0 ? '+' : ''}${formatRp(limpahanTotal)}</p>` : ''}
                     </td>
                     <td class="py-3.5 px-4 align-middle text-right">
                         ${(pos.isExpense || pos.hasSub)
@@ -3027,7 +3014,7 @@
                     if (currentPlanData.isLimpahanAktif) {
                         lEl.innerText = `Limpahan ${limpahanTotal > 0 ? '+' : ''}${formatRp(limpahanTotal)}`;
                         lEl.title = `Budget efektif: ${formatRp(effPlan)}`;
-                        lEl.className = `mt-0.5 pr-1.5 text-[10.5px] font-bold text-right tabular-nums whitespace-nowrap ${limpahanTotal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-run-red dark:text-[#ff6b84]'}`;
+                        lEl.className = `mt-0.5 text-[10.5px] font-bold tabular-nums whitespace-nowrap ${limpahanTotal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-run-red dark:text-[#ff6b84]'}`;
                     } else {
                         lEl.className = 'hidden';
                     }
