@@ -389,18 +389,23 @@
 
                     <!-- Kartu Pendapatan Bulanan -->
                     <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm mb-6">
-                        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
-                            <div>
-                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Sumber Pendapatan Bulanan</h3>
-                                <p class="text-xs text-run-purple/55 dark:text-gray-400">Dasar penghitungan nominal tiap pos alokasi</p>
-                            </div>
-                            <div class="bg-run-purple/5 dark:bg-dark-input px-4 py-2.5 rounded-2xl border border-run-purple/10 dark:border-white/5">
-                                <span class="text-[10px] font-bold uppercase text-run-purple/55 dark:text-gray-400 block">Total Pendapatan</span>
-                                <span id="plan-total-income" class="text-lg font-extrabold text-run-purple dark:text-white tabular-nums">Rp 0,00</span>
+                        <!-- Highlight Panel Total Pendapatan -->
+                        <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-run-purple via-[#4a2366] to-run-red text-white shadow-xl mb-6">
+                            <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+                            <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white/85">Sumber Pendapatan Bulanan</h3>
+                                    <p class="text-xs text-white/70 font-medium mt-1">Dasar penghitungan nominal tiap pos alokasi</p>
+                                </div>
+                                <div class="md:text-right">
+                                    <span class="block text-[11px] sm:text-xs font-bold uppercase tracking-widest text-white/80">Total Pendapatan</span>
+                                    <span id="plan-total-income" class="block text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-tight text-white tabular-nums mt-1 break-words">Rp 0,00</span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
                             <div class="md:col-span-4">
                                 <label class="block text-xs font-bold text-run-purple/70 dark:text-gray-300 mb-1.5">Gaji Pokok (Rp)</label>
                                 <input type="text" inputmode="decimal" id="input-gaji-pokok" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3.5 text-sm font-extrabold text-run-purple dark:text-white focus:border-run-purple outline-none transition">
@@ -412,7 +417,8 @@
                                 <p class="text-[11px] text-run-purple/50 dark:text-gray-400 mt-1">Tersimpan: <span id="summary-tukin" class="font-bold">Rp 0,00</span></p>
                             </div>
                             <div class="md:col-span-4">
-                                <button type="button" id="btn-save-income" class="w-full bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-3 px-5 rounded-xl transition shadow-md text-sm">Simpan Pendapatan</button>
+                                <span class="hidden md:block text-xs font-bold mb-1.5 invisible select-none" aria-hidden="true">Aksi</span>
+                                <button type="button" id="btn-save-income" class="w-full bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-2.5 px-5 border-2 border-transparent rounded-xl transition shadow-md text-sm">Simpan Pendapatan</button>
                             </div>
                         </div>
                     </div>
@@ -3783,7 +3789,7 @@
                     <p class="text-[10px] font-bold uppercase text-run-purple/60 dark:text-gray-400 truncate">${escapeHtml(pos.name)}</p>
                     <p class="text-xs font-extrabold text-run-purple dark:text-white mt-0.5 tabular-nums">${pct.toFixed(0)}%</p>
                     <div class="w-full h-1.5 bg-run-purple/10 dark:bg-white/10 rounded-full mt-1.5 overflow-hidden">
-                        <div class="h-full rounded-full ${realVal > planVal && planVal > 0 ? 'bg-run-red' : 'bg-run-purple dark:bg-purple-400'}" style="width:${Math.min(100, pct)}%"></div>
+                        <div class="h-full rounded-full bg-gradient-to-r from-run-purple to-run-red" style="width:${Math.min(100, pct)}%"></div>
                     </div>
                 `;
                 alokasiCardsEl.appendChild(card);
@@ -3879,7 +3885,7 @@
                             <span class="shrink-0 text-run-purple/70 dark:text-gray-400 tabular-nums">${formatRp(real)} / ${formatRp(target)}</span>
                         </div>
                         <div class="w-full h-1.5 bg-run-purple/10 dark:bg-white/10 rounded-full overflow-hidden">
-                            <div class="h-full bg-green-500 rounded-full" style="width:${pct}%"></div>
+                            <div class="h-full bg-gradient-to-r from-run-purple to-run-red rounded-full" style="width:${pct}%"></div>
                         </div>
                     `;
                     subListEl.appendChild(row);
@@ -3970,9 +3976,7 @@
 
         function appendCategoryProgressCard(container, label, target, real) {
             const pct = target > 0 ? (real / target) * 100 : (real > 0 ? 100 : 0);
-            const isOver = (real > target && target > 0) || (target === 0 && real > 0);
-            const isFull = target > 0 && Math.abs(real - target) < 0.01;
-            const barColor = isOver ? 'bg-run-red' : (isFull ? 'bg-run-purple dark:bg-purple-400' : 'bg-green-500');
+            const barColor = 'bg-gradient-to-r from-run-purple to-run-red';
             const badgeHtml = buildStatusBadgeHTML(target, real);
 
             const div = document.createElement('div');
@@ -4247,15 +4251,26 @@
 
                     txs.forEach(tx => {
                         const isInc = tx.tipe === 'pemasukan';
+                        const iconBg = isInc
+                            ? 'bg-green-500/15 text-green-600 dark:bg-green-500/20 dark:text-green-400'
+                            : 'bg-run-red/10 text-run-red dark:bg-run-red/20 dark:text-[#ff6b84]';
+                        const iconSvg = isInc
+                            ? '<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>'
+                            : '<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>';
                         const row = document.createElement('div');
                         row.className = "p-4 px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-run-purple/[0.015] dark:hover:bg-white/[0.015] transition";
                         row.innerHTML = `
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-sm font-extrabold text-run-purple dark:text-white leading-snug break-words">${escapeHtml(tx.keterangan)}</span>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isInc ? 'bg-green-500/15 text-green-700 dark:text-green-400' : 'bg-run-red/10 text-run-red dark:text-[#ff6b84]'}">${escapeHtml(tx.kategori)}</span>
+                            <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 ${iconBg}">
+                                    ${iconSvg}
                                 </div>
-                                <p class="text-[11px] font-semibold text-run-purple/50 dark:text-gray-400 mt-1">${escapeHtml(formatDateShortID(tx.tanggal))}</p>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="text-sm font-extrabold text-run-purple dark:text-white leading-snug break-words">${escapeHtml(tx.keterangan)}</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isInc ? 'bg-green-500/15 text-green-700 dark:text-green-400' : 'bg-run-red/10 text-run-red dark:text-[#ff6b84]'}">${escapeHtml(tx.kategori)}</span>
+                                    </div>
+                                    <p class="text-[11px] font-semibold text-run-purple/50 dark:text-gray-400 mt-1">${escapeHtml(formatDateShortID(tx.tanggal))}</p>
+                                </div>
                             </div>
                             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0">
                                 <span class="text-sm font-extrabold tabular-nums ${isInc ? 'text-green-600 dark:text-green-400' : 'text-run-red dark:text-[#ff6b84]'}">${isInc ? '+' : '-'}${formatRp(tx.jumlah)}</span>
